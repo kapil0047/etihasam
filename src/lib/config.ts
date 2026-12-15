@@ -6,7 +6,8 @@ function bool(v: string | undefined, d: boolean) {
 
 export const config = {
   get siteUrl() {
-    return (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+    const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    return (process.env.SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/$/, "");
   },
   get demoContent() {
     return bool(process.env.DEMO_CONTENT, process.env.NODE_ENV !== "production");

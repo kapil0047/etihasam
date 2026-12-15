@@ -13,7 +13,9 @@ const cormorant = Cormorant_Garamond({
 });
 const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
 
-const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+const siteUrl =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

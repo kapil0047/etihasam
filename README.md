@@ -15,6 +15,14 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle O
 * **Motion utilities** — `data-reveal` / `data-reveal="image"` (observer in `src/components/RevealObserver.tsx`), `data-magnetic` on primary buttons (desktop pointers only), `hover-zoom`.
 * **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (home scene by scene) and `node scripts/dev/screens.mjs <label>` (inner pages). Set `GL=sw` to force software WebGL for 3D gallery shots (slow).
 
+## Hosting (Vercel)
+
+* GitHub `kapil0047/etihasam` (private) → Vercel project `etihasam` in "kapil0047's projects". Every push to `main` deploys to production; other branches get preview URLs.
+* Database: Neon Postgres `etihasam-db` (Singapore), connected through the Vercel Marketplace; it sets `DATABASE_URL`.
+* `vercel.json`: functions in `sin1` (next to the database); the build (`scripts/vercel-build.mjs`) runs migrations and seeds an empty database on production deploys; a Vercel Schedule calls `/api/cron/notifications` every 15 minutes (Hobby plan minimum; reminders may be up to ~30 minutes late; Pro allows every minute).
+* Secrets (`APP_SECRET`, `CRON_SECRET`, `STAFF_PASSWORD`) are stored as Vercel secrets. The production staff login is in the git-ignored `.env.production-staff` on the developer machine.
+* `SMS_PROVIDER=demo` and `DEMO_CONTENT=true` until the client supplies an SMS provider and real schedules. In demo SMS mode, verification codes are not shown to the public, so public bookings cannot complete; staff see messages at `/staff/messages`.
+
 ## 1. Local startup
 
 Requires Node.js 20+.
