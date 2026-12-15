@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { getGalleryItems } from "@/lib/gallery";
 import { listOfferings } from "@/lib/catalog";
 import { config } from "@/lib/config";
-import { flagship, howItWorks, original, partnerships } from "@/content/site";
+import { flagship, howItWorks, original } from "@/content/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBookBar } from "@/components/StickyBookBar";
@@ -25,7 +25,6 @@ function Tag({ children }: { children: React.ReactNode }) {
 export default async function Home() {
   const [items, offers] = await Promise.all([getGalleryItems(db), listOfferings(db)]);
   const fl = offers.find((o) => o.slug === flagship.slug);
-  const hospitality = offers.filter((o) => o.kind === "hotel" || o.kind === "service");
   const eligibility = fl?.eligibility ?? "Exclusively for Club Mahindra members at Club Mahindra Udaipur.";
   const contact = config.contact;
 
@@ -209,12 +208,12 @@ export default async function Home() {
               </div>
             </div>
             <div data-reveal>
-              <p className="eyebrow">{flagship.hospitality.eyebrow}</p>
+              <p className="eyebrow">{flagship.clubMahindra.eyebrow}</p>
               <h2 id="cm-h" className="mt-5 text-5xl sm:text-6xl">
                 A legendary experience finds a new <em className="accent">home.</em>
               </h2>
-              <p className="mt-7 text-lg leading-relaxed text-text/85">{flagship.hospitality.paragraphs[0]}</p>
-              <p className="mt-4 leading-relaxed text-muted">{flagship.hospitality.paragraphs[2]}</p>
+              <p className="mt-7 text-lg leading-relaxed text-text/85">{flagship.clubMahindra.paragraphs[0]}</p>
+              <p className="mt-4 leading-relaxed text-muted">{flagship.clubMahindra.paragraphs[2]}</p>
               <p className="mt-6 rounded-[6px] border border-champagne/25 bg-deep/40 p-4 text-sm text-text/90">
                 <span className="mr-2 text-champagne">Who can book:</span>
                 {eligibility}
@@ -223,7 +222,7 @@ export default async function Home() {
                 <Link href="/book/the-legacy-of-maharana" className="btn btn-gold" data-magnetic>
                   Check Availability
                 </Link>
-                <Link href="/experiences/the-legacy-of-maharana#hospitality" className="btn btn-ghost">
+                <Link href="/experiences/the-legacy-of-maharana#club-mahindra" className="btn btn-ghost">
                   About the launch
                 </Link>
               </div>
@@ -307,58 +306,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 13 — Hospitality and partnership opportunities */}
-        <Section id="partner" labelledBy="partner-h" wide>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-            <div data-reveal>
-              <p className="eyebrow">Hospitality &amp; partnerships</p>
-              <h2 id="partner-h" className="mt-5 text-5xl sm:text-6xl">
-                Bring a <em className="accent">story</em> to your space.
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-muted">{partnerships.intro}</p>
-              <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
-                {partnerships.sectors.map((s) => (
-                  <li key={s.name} className="flex items-baseline justify-between gap-4 py-4">
-                    <span className="font-display text-2xl">{s.name}</span>
-                    <span className={`text-xs uppercase tracking-[0.16em] ${s.status === "active" ? "text-champagne" : "text-muted/70"}`}>
-                      {s.status === "active" ? "Active" : "Coming soon"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/partnerships" className="btn-link mt-6">
-                About partnerships <span aria-hidden>→</span>
-              </Link>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {hospitality.slice(0, 2).map((o) => (
-                <Link key={o.slug} href={`/hospitality#${o.slug}`} className="group block" data-reveal>
-                  <div className="hover-zoom relative aspect-[4/3] overflow-hidden rounded-[6px] ring-1 ring-champagne/15">
-                    <Image src={o.image} alt={o.imageAlt} fill sizes="(min-width:640px) 30vw, 100vw" className="object-cover" />
-                    <Tag>Placeholder</Tag>
-                  </div>
-                  <p className="eyebrow mt-4">
-                    {o.location} · {o.kind === "hotel" ? "Hotel" : "Service"} {o.isDemo && <span className="demo-tag ml-2">Demo</span>}
-                  </p>
-                  <h3 className="mt-2 text-2xl transition-colors group-hover:text-champagne">{o.slug === "s7-hospitality" ? config.hospitality.displayName : o.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{o.summary}</p>
-                </Link>
-              ))}
-              <Link href="/hospitality" className="group relative flex min-h-48 flex-col justify-end overflow-hidden rounded-[6px] border border-white/10 p-6 transition-colors hover:border-champagne/50" data-reveal>
-                <p className="eyebrow">Hotels &amp; exclusive services</p>
-                <p className="mt-3 font-display text-3xl">All hospitality offerings <span aria-hidden className="text-champagne transition-transform group-hover:translate-x-1">→</span></p>
-              </Link>
-              <Link href="/wildlife-packages" className="group relative isolate flex min-h-48 flex-col justify-end overflow-hidden rounded-[6px] p-6" data-reveal>
-                <Image src="/images/placeholders/wildlife-dawn.jpg" alt="" fill sizes="(min-width:640px) 30vw, 100vw" className="-z-10 object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" />
-                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-deep via-deep/50 to-transparent" />
-                <p className="eyebrow">Wildlife packages</p>
-                <p className="mt-3 font-display text-3xl">Beyond the fort walls <span aria-hidden className="text-champagne">→</span></p>
-              </Link>
-            </div>
-          </div>
-        </Section>
-
-        {/* 14 — Booking and enquiries */}
+        {/* 13 — Booking and enquiries */}
         <Section id="book" tone="ivory" labelledBy="book-h">
           <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div data-reveal>
@@ -408,7 +356,7 @@ export default async function Home() {
           </div>
         </Section>
       </main>
-      {/* 15 — Premium footer */}
+      {/* 14 — Premium footer */}
       <SiteFooter />
       <StickyBookBar label="Check Availability" note="Legacy of Maharana · Udaipur" showAfter={600} />
     </>

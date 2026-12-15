@@ -29,12 +29,6 @@ export const config = {
   get cronSecret() {
     return process.env.CRON_SECRET || "";
   },
-  get hospitality() {
-    return {
-      displayName: process.env.S7_DISPLAY_NAME || "S7 Hospitality Services",
-      attribution: process.env.S7_ATTRIBUTION || "",
-    };
-  },
   get contact() {
     return {
       // Defaults are the official details published on etihasam.com/contact-us.

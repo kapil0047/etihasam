@@ -28,7 +28,7 @@ export default async function BookPage({ params }: Props) {
       <SiteHeader />
       <main id="main" className="min-h-dvh bg-ivory text-ink on-ivory">
         <div className="mx-auto max-w-[760px] px-5 pb-10 pt-8 sm:px-8 sm:pt-12">
-          <Link href={o.kind === "experience" ? `/experiences/${o.slug}` : `/wildlife-packages#${o.slug}`} className="text-sm text-ink/70 underline">
+          <Link href={`/experiences/${o.slug}`} className="text-sm text-ink/70 underline">
             ← {o.title}
           </Link>
           <p className="eyebrow mt-6">Check available slots</p>

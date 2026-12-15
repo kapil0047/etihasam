@@ -168,8 +168,8 @@ export default function OurStoryPage() {
           <Link href="/experiences/the-legacy-of-maharana" className="btn btn-gold">
             The Legacy of Maharana
           </Link>
-          <Link href="/partnerships" className="btn btn-ghost">
-            Partner with us
+          <Link href="/contact" className="btn btn-ghost">
+            Contact us
           </Link>
         </div>
       </Section>

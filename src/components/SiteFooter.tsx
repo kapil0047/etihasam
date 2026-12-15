@@ -18,9 +18,6 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
     title: "Etihasam",
     links: [
       ["/our-story", "Our story"],
-      ["/partnerships", "Partnerships"],
-      ["/hospitality", "Hospitality"],
-      ["/wildlife-packages", "Wildlife packages"],
       ["/journal", "Press & journal"],
       ["/careers", "Careers"],
     ],

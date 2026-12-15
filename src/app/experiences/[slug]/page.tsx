@@ -171,19 +171,19 @@ export default async function ExperiencePage({ params }: Props) {
             </blockquote>
           </Section>
 
-          <Section tone="ivory" id="hospitality" labelledBy="hosp-h">
+          <Section tone="ivory" id="club-mahindra" labelledBy="cm-h">
             <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div className="relative aspect-[16/10] overflow-hidden rounded-md">
                 <Image src="/images/placeholders/resort-courtyard.jpg" alt="Placeholder: Club Mahindra Udaipur" fill sizes="(min-width:768px) 48vw, 100vw" className="object-cover" />
                 <PlaceholderNote />
               </div>
               <div>
-                <p className="eyebrow">{flagship.hospitality.eyebrow}</p>
-                <h2 id="hosp-h" className="mt-4 text-4xl text-ink sm:text-5xl">
-                  {flagship.hospitality.headline}
+                <p className="eyebrow">{flagship.clubMahindra.eyebrow}</p>
+                <h2 id="cm-h" className="mt-4 text-4xl text-ink sm:text-5xl">
+                  {flagship.clubMahindra.headline}
                 </h2>
                 <div className="prose-eti mt-6 text-ink/85">
-                  {flagship.hospitality.paragraphs.map((p) => (
+                  {flagship.clubMahindra.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>

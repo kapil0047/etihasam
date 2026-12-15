@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  // Hospitality, wildlife and partnership pages were removed: they are not Etihasam services.
+  async redirects() {
+    return ["/hospitality", "/wildlife-packages", "/partnerships"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    }));
+  },
 };
 
 export default nextConfig;

@@ -65,7 +65,7 @@ function OfferingForm({ o, venueList }: { o?: Offering; venueList: { id: number;
       <input type="hidden" name="id" value={o?.id ?? ""} />
       {t("title", "Title", o?.title, { req: true })}
       {t("slug", "Slug (URL)", o?.slug, { req: true })}
-      {sel("kind", "Kind", o?.kind ?? "experience", ["experience", "hotel", "service", "wildlife"])}
+      {sel("kind", "Kind", o?.kind ?? "experience", ["experience"])}
       {sel("status", "Status", o?.status ?? "draft", ["draft", "upcoming", "published"])}
       {sel("bookingMode", "Booking", o?.bookingMode ?? "enquiry", ["enquiry", "slots"])}
       <label className="block text-sm">
@@ -115,7 +115,7 @@ export default async function OfferingsPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <H1>Offerings</H1>
-      <p className="mt-2 text-sm text-ink/70">Experiences, hotels, exclusive services and wildlife packages. Only “published” items appear publicly; “upcoming” experiences show as coming soon.</p>
+      <p className="mt-2 text-sm text-ink/70">Etihasam experiences. Only “published” items appear publicly; “upcoming” experiences show as coming soon.</p>
       <Flash msg={m} />
       <div className="mt-6 space-y-3">
         {list.map((o) => (

@@ -6,7 +6,7 @@ import { addDaysToDay, localDay, zonedToUtc } from "../lib/time";
 
 /**
  * Development seed. Real records come from the approved document
- * (the flagship and its hospitality venue). Everything else is flagged
+ * (the flagship and its venue). Everything else is flagged
  * `isDemo` and is hidden when DEMO_CONTENT=false.
  */
 export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: { email: string; password: string } } = {}) {
@@ -28,19 +28,6 @@ export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: 
       arrivalInstructions: "Please arrive 15 minutes before your time and ask at the resort reception for the Etihasam experience.",
       reminderLeadMinutes: 120,
       isDemo: false,
-    })
-    .returning();
-  const [lodge] = await db
-    .insert(venues)
-    .values({
-      slug: "demo-wildlife-lodge",
-      name: "Demo Wildlife Lodge",
-      city: "Sawai Madhopur",
-      region: "Rajasthan",
-      timezone: "Asia/Kolkata",
-      arrivalInstructions: "Demo: report to the lodge desk 30 minutes before departure.",
-      reminderLeadMinutes: 120,
-      isDemo: true,
     })
     .returning();
 
@@ -67,95 +54,6 @@ export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: 
         sortOrder: 1,
       },
       {
-        slug: "s7-hospitality",
-        kind: "service",
-        status: "published",
-        bookingMode: "enquiry",
-        title: "Hospitality services",
-        summary:
-          "Stays, guest arrangements and hospitality support around an Etihasam visit. Share your dates and party size, and the team will confirm what can be arranged.",
-        location: "Udaipur and Rajasthan",
-        image: "/images/placeholders/lantern-dining.jpg",
-        imageAlt: "Placeholder: lantern-lit evening dining",
-        sortOrder: 10,
-      },
-      {
-        slug: "demo-private-screening",
-        kind: "service",
-        status: "published",
-        bookingMode: "enquiry",
-        title: "Demo: Private group session",
-        summary: "Demo listing. A reserved session for a family or group, arranged on request.",
-        location: "Udaipur",
-        image: "/images/placeholders/audience-generations.jpg",
-        imageAlt: "Placeholder: an audience in a dim auditorium",
-        isDemo: true,
-        sortOrder: 11,
-      },
-      {
-        slug: "demo-heritage-haveli",
-        kind: "hotel",
-        status: "published",
-        bookingMode: "enquiry",
-        title: "Demo: Heritage Haveli Udaipur",
-        summary: "Demo listing. A heritage stay near the lakes, with arrangements for guests attending an Etihasam experience.",
-        location: "Udaipur, Rajasthan",
-        image: "/images/placeholders/heritage-suite.jpg",
-        imageAlt: "Placeholder: an arched heritage suite",
-        isDemo: true,
-        sortOrder: 20,
-      },
-      {
-        slug: "demo-lakeside-retreat",
-        kind: "hotel",
-        status: "published",
-        bookingMode: "enquiry",
-        title: "Demo: Lakeside Retreat",
-        summary: "Demo listing. Lake-view rooms with evening dining and transfers on request.",
-        location: "Udaipur, Rajasthan",
-        image: "/images/placeholders/udaipur-lake.jpg",
-        imageAlt: "Placeholder: a palace silhouette over a lake",
-        isDemo: true,
-        sortOrder: 21,
-      },
-      {
-        slug: "demo-ranthambore-weekend",
-        kind: "wildlife",
-        status: "published",
-        bookingMode: "slots",
-        title: "Demo: Ranthambore Weekend",
-        summary: "Demo package with configured departures. Two nights near the reserve with guided zone drives.",
-        venueId: lodge.id,
-        location: "Ranthambore, Rajasthan",
-        image: "/images/placeholders/wildlife-dawn.jpg",
-        imageAlt: "Placeholder: a forest horizon at dawn",
-        duration: "2 nights, 3 days",
-        season: "October – June",
-        inclusions: ["Two zone drives", "Lodge stay", "Naturalist briefing"],
-        eligibility: "Guests aged 5 and above. Government ID required at the gate.",
-        priceAmount: 2450000,
-        priceNote: "per person (demo price)",
-        maxPartySize: 6,
-        isDemo: true,
-        sortOrder: 30,
-      },
-      {
-        slug: "demo-aravalli-trails",
-        kind: "wildlife",
-        status: "published",
-        bookingMode: "enquiry",
-        title: "Demo: Aravalli Forest Trails",
-        summary: "Demo package. Guided forest walks and birding in the Aravalli hills, arranged on enquiry.",
-        location: "Kumbhalgarh Wildlife Sanctuary region",
-        image: "/images/placeholders/jungle-track.jpg",
-        imageAlt: "Placeholder: a track through dense forest",
-        duration: "1 day",
-        season: "September – March",
-        inclusions: ["Guided walk", "Breakfast"],
-        isDemo: true,
-        sortOrder: 31,
-      },
-      {
         slug: "demo-upcoming-story",
         kind: "experience",
         status: "upcoming",
@@ -171,7 +69,6 @@ export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: 
     ])
     .returning();
   const flagship = offeringRows.find((o) => o.slug === "the-legacy-of-maharana")!;
-  const safari = offeringRows.find((o) => o.slug === "demo-ranthambore-weekend")!;
 
   // Demo schedule (client to supply the real one): every 30 min, 11:00–20:30 IST.
   const tz = "Asia/Kolkata";
@@ -184,10 +81,6 @@ export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: 
         const startsAt = zonedToUtc(day, `${String(h).padStart(2, "0")}:${m ? "30" : "00"}`, tz);
         slotRows.push({ offeringId: flagship.id, venueId: cmu.id, startsAt, endsAt: new Date(startsAt.getTime() + 30 * 60_000), capacity: 3, isDemo: true });
       }
-    }
-    if (d % 2 === 1) {
-      const startsAt = zonedToUtc(day, "06:00", tz);
-      slotRows.push({ offeringId: safari.id, venueId: lodge.id, startsAt, endsAt: new Date(startsAt.getTime() + 3 * 3600_000), capacity: 8, isDemo: true });
     }
   }
   const inserted = await db.insert(slots).values(slotRows).returning();
@@ -206,5 +99,5 @@ export async function seed(db: DB, opts: { now?: Date; reset?: boolean; staff?: 
       .values({ email: opts.staff.email.toLowerCase(), passwordHash: hashPassword(opts.staff.password) })
       .onConflictDoUpdate({ target: staffUsers.email, set: { passwordHash: hashPassword(opts.staff.password) } });
   }
-  return { flagship, safari, venue: cmu, lodge };
+  return { flagship, venue: cmu };
 }

@@ -70,7 +70,7 @@ export const offerings = pgTable(
     priceNote: text("price_note"),
     currency: text("currency").notNull().default("INR"),
     maxPartySize: integer("max_party_size").notNull().default(6),
-    /** Public attribution line (e.g. hospitality provider). Empty = none. */
+    /** Public attribution line (e.g. a venue credit). Empty = none. */
     attribution: text("attribution"),
     isDemo: boolean("is_demo").notNull().default(false),
     sortOrder: integer("sort_order").notNull().default(100),

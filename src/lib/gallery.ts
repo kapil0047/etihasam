@@ -118,10 +118,10 @@ export async function getGalleryItems(db: DB): Promise<GalleryItem[]> {
       title: "Club Mahindra Udaipur",
       image: `${G}/resort-courtyard.jpg`,
       alt: "Placeholder: a resort courtyard with arches at dusk",
-      summary: `${flagship.hospitality.paragraphs[0]} ${flagship.hospitality.paragraphs[3]}`,
+      summary: `${flagship.clubMahindra.paragraphs[0]} ${flagship.clubMahindra.paragraphs[3]}`,
       facts: [["Eligibility", eligibility]],
       action: { label: "Check available slots", href: BOOK, kind: "book" },
-      secondary: { label: "About the launch", href: `${FLAGSHIP_PAGE}#hospitality`, kind: "read" },
+      secondary: { label: "About the launch", href: `${FLAGSHIP_PAGE}#club-mahindra`, kind: "read" },
       placeholder: true,
     },
     {

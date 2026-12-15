@@ -12,7 +12,7 @@ export async function listOfferings(
   opts: { kinds?: Offering["kind"][]; statuses?: Offering["status"][] } = {},
 ): Promise<PublicOffering[]> {
   const conds: SQL[] = [inArray(offerings.status, opts.statuses ?? ["published", "upcoming"])];
-  if (opts.kinds) conds.push(inArray(offerings.kind, opts.kinds));
+  conds.push(inArray(offerings.kind, opts.kinds ?? ["experience"]));
   if (!config.demoContent) conds.push(eq(offerings.isDemo, false));
   const rows = await db
     .select({ o: offerings, v: venues })
@@ -24,7 +24,7 @@ export async function listOfferings(
 }
 
 export async function getOffering(db: DB, slug: string): Promise<PublicOffering | null> {
-  const conds: SQL[] = [eq(offerings.slug, slug), ne(offerings.status, "draft")];
+  const conds: SQL[] = [eq(offerings.slug, slug), ne(offerings.status, "draft"), eq(offerings.kind, "experience")];
   if (!config.demoContent) conds.push(eq(offerings.isDemo, false));
   const [r] = await db
     .select({ o: offerings, v: venues })

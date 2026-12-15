@@ -10,7 +10,7 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle O
 
 * **Palette** — Royal Midnight and Champagne Gold, defined once in `src/app/globals.css` (`:root` tokens plus Tailwind `@theme` colours `navy`, `navy-2`, `deep`, `champagne`, `antique`, `ivory`, `muted`, `dark`, `burgundy`). Legacy names (`ink`, `char`, `gold`…) map onto the same palette.
 * **Type** — Cormorant Garamond (display, italic accents via `<em className="accent">`) and DM Sans (body).
-* **Home page** — `src/app/page.tsx`, in order: navigation → cinematic scroll story (`src/components/home/CinematicStory.tsx`, GSAP ScrollTrigger, five scenes, Skip button, static fallback for reduced motion / Save-Data / `?lite=1`) → 3D gallery (`HomeStage`, lazy-mounted near the viewport) → flagship → How History Comes Alive → original videos → Kumbhalgarh → craft → Club Mahindra Udaipur → vision and mission → founders and journey → hospitality and partnerships → booking and enquiries → footer.
+* **Home page** — `src/app/page.tsx`, in order: navigation → cinematic scroll story (`src/components/home/CinematicStory.tsx`, GSAP ScrollTrigger, five scenes, Skip button, static fallback for reduced motion / Save-Data / `?lite=1`) → 3D gallery (`HomeStage`, lazy-mounted near the viewport) → flagship → How History Comes Alive → original videos → Kumbhalgarh → craft → Club Mahindra Udaipur → vision and mission → founders and journey → booking and enquiries → footer.
 * **Content** — original etihasam.com copy (pillars, vision, mission, NYU journey, founders, showcases, videos, contact) lives in `original` in `src/content/site.ts`.
 * **Motion utilities** — `data-reveal` / `data-reveal="image"` (observer in `src/components/RevealObserver.tsx`), `data-magnetic` on primary buttons (desktop pointers only), `hover-zoom`.
 * **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (home scene by scene) and `node scripts/dev/screens.mjs <label>` (inner pages). Set `GL=sw` to force software WebGL for 3D gallery shots (slow).
@@ -106,14 +106,13 @@ Running more than one of these at the same time is safe.
 
 | What | Where |
 | --- | --- |
-| Approved copy (hero, brand idea, flagship story, partnerships, our story, journal) | `src/content/site.ts` |
+| Approved copy (hero, brand idea, flagship story, our story, journal) | `src/content/site.ts` |
 | Logo | `public/brand/etihasam-logo-original.png` (supplied file, shown on an ivory plaque). Add a transparent PNG/SVG variant here if one exists |
 | Photographs | `public/images/placeholders/*.jpg`, plus `sm/` (480 px) and `md/` (1024 px) copies. Replace each file with a real photo of the same name and crop, or put new files in `public/images/` and update the path in `src/content/site.ts`, `src/lib/ring-geometry.ts`, `src/lib/gallery.ts` or the offering's image in the staff area. See `docs/ASSET-MANIFEST.md` |
 | Share image | `public/og-default.jpg` (1200×630) |
-| Hotels, services, wildlife packages, prices, eligibility | Staff area → Offerings (database) |
+| Experiences, prices, eligibility | Staff area → Offerings (database) |
 | Venues, arrival instructions, reminder lead time | Staff area → Venues |
 | Schedule and capacity | Staff area → Slots & blackouts |
-| Hospitality partner name and attribution | `S7_DISPLAY_NAME`, `S7_ATTRIBUTION` |
 | Contact details and social links | `CONTACT_*`, `SOCIAL_*` in `.env` |
 | Privacy policy, terms | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` (currently marked as drafts awaiting legal text) |
 

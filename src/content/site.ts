@@ -19,20 +19,16 @@ export const nav = [
   { href: "/experiences", label: "Experiences" },
   { href: "/gallery", label: "Gallery & Videos" },
   { href: "/our-story", label: "Our Story" },
-  { href: "/hospitality", label: "Hotels & Services" },
-  { href: "/wildlife-packages", label: "Wildlife Packages" },
-  { href: "/partnerships", label: "Partnerships" },
   { href: "/journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
 
-/** Compact desktop navigation. Hospitality and wildlife stay one click away. */
+/** Compact desktop navigation. */
 export const primaryNav = [
   { href: "/experiences", label: "Experiences" },
   { href: "/gallery", label: "Gallery" },
   { href: "/our-story", label: "Our Story" },
-  { href: "/hospitality", label: "Hospitality" },
-  { href: "/wildlife-packages", label: "Wildlife" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** The cinematic scroll story that opens the home page. */
@@ -204,14 +200,14 @@ export const flagship = {
     belief:
       "World-class storytelling need not look beyond India for extraordinary talent. It can be created by bringing together the country's own artists, artisans and storytellers.",
   },
-  hospitality: {
+  clubMahindra: {
     eyebrow: "Exclusively at Club Mahindra Udaipur",
     headline: "A legendary experience finds a new home.",
     paragraphs: [
       "Following its showcase at Kumbhalgarh Fort, The Legacy of Maharana Pratap was launched at Club Mahindra Udaipur, exclusively for its members.",
       "Bringing together India's historical legacy and a contemporary cinematic experience, the launch introduced resort guests to a distinctive new way of engaging with cultural storytelling.",
       "Designed to be experienced rather than simply watched, the production offers guests an opportunity to encounter the story of Maharana Pratap through Etihasam's walk-through cinematic mixed-reality format.",
-      "An experience that brings together heritage, innovation and the joy of discovery — within a premium hospitality setting.",
+      "An experience that brings together heritage, innovation and the joy of discovery — at Club Mahindra Udaipur.",
     ],
   },
   audiences: {
@@ -236,19 +232,6 @@ export const flagship = {
   },
   closing:
     "From the birthplace of a legend to a new generation of storytellers — The Legacy of Maharana Pratap represents Etihasam's belief that history deserves to be experienced, not merely remembered.",
-};
-
-export const partnerships = {
-  headline: "Partner with Etihasam.",
-  intro:
-    "We work with institutions and hospitality partners to bring cinematic heritage experiences to the places where stories matter most.",
-  sectors: [
-    { name: "Hospitality", status: "active", body: "The Legacy of Maharana launched at Club Mahindra Udaipur, exclusively for its members." },
-    { name: "Cultural tourism", status: "active", body: "Experiences that give visitors a deeper encounter with the places they travel to." },
-    { name: "Heritage institutions", status: "coming-soon", body: "Partnerships with heritage sites and their custodians." },
-    { name: "Museums", status: "coming-soon", body: "Walk-through narratives for museum audiences." },
-    { name: "Education", status: "coming-soon", body: "Audio-visual-kinesthetic learning for schools and learners." },
-  ] as { name: string; status: "active" | "coming-soon"; body: string }[],
 };
 
 export const ourStory = {

@@ -56,12 +56,7 @@ Replace each file in `public/images/placeholders/` with a real photograph of the
 | `making-of.jpg` | Making-of section, Our Story | Development-phase / behind-the-scenes photographs |
 | `audience-generations.jpg` | Audiences section | Guests of different ages experiencing the production (with consent) |
 | `resort-courtyard.jpg` | Club Mahindra Udaipur venue card and gallery panel | Club Mahindra Udaipur venue (with the resort's permission) |
-| `udaipur-lake.jpg` | Hospitality context | Udaipur lakes / city |
-| `heritage-suite.jpg` | Hotel listings | Partner hotel suite — one per confirmed hotel |
-| `lantern-dining.jpg` | Exclusive services (S7 hospitality) | Hospitality dining / evening setting from the actual service |
 | `chhatri-dusk.jpg` | Ring, "The next leap" | Rajasthan heritage architecture |
-| `wildlife-dawn.jpg` | Wildlife page opener, home wildlife banner | Wildlife destination landscape, wide 21:9 crop must also work |
-| `jungle-track.jpg` | Wildlife package listings | Safari track / reserve — one per confirmed package |
 
 Also useful:
 
