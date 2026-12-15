@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="rim" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.8" stop-color="#d4b477" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d4b477" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2d40"/>
+      <stop offset="1" stop-color="#0b1824"/>
+    </linearGradient>
+  </defs>
+  <!-- darkness around the two lenses -->
+  <path fill="#050d14" fill-rule="evenodd" d="M0,0 H1000 V1000 H0 Z M317,500 a78,60 0 1,0 156,0 a78,60 0 1,0 -156,0 Z M527,500 a78,60 0 1,0 156,0 a78,60 0 1,0 -156,0 Z"/>
+  <!-- strap -->
+  <path d="M110,488 C180,470 240,466 268,470 M890,488 C820,470 760,466 732,470" stroke="#22384c" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <!-- visor shell -->
+  <path fill="url(#shell)" fill-rule="evenodd" d="M340,418 H660 C712,418 742,452 742,500 C742,552 712,584 660,584 H560 C540,584 526,560 500,560 C474,560 460,584 440,584 H340 C288,584 258,552 258,500 C258,452 288,418 340,418 Z M317,500 a78,60 0 1,0 156,0 a78,60 0 1,0 -156,0 Z M527,500 a78,60 0 1,0 156,0 a78,60 0 1,0 -156,0 Z"/>
+  <path d="M340,418 H660 C712,418 742,452 742,500 C742,552 712,584 660,584 H560 C540,584 526,560 500,560 C474,560 460,584 440,584 H340 C288,584 258,552 258,500 C258,452 288,418 340,418 Z" fill="none" stroke="#d4b477" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M352,428 H648" stroke="#f5f3ee" stroke-opacity="0.12" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="395" cy="500" rx="78" ry="60" fill="url(#rim)" stroke="#d4b477" stroke-width="1.6"/>
+  <ellipse cx="605" cy="500" rx="78" ry="60" fill="url(#rim)" stroke="#d4b477" stroke-width="1.6"/>
+</svg>
