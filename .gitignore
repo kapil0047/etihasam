@@ -53,3 +53,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# full-size originals for the Wheel of History (sources in docs/wheel-of-history-credits.md)
+/assets/wheel-of-history/originals/

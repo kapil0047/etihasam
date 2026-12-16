@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { db } from "@/db";
-import { getGalleryItems } from "@/lib/gallery";
 import { listOfferings } from "@/lib/catalog";
 import { config } from "@/lib/config";
 import { flagship, howItWorks, original } from "@/content/site";
@@ -9,8 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBookBar } from "@/components/StickyBookBar";
 import { ScrollFilm } from "@/components/home/ScrollFilm";
-import { HomeStage } from "@/components/home/HomeStage";
-import { StaticRing } from "@/components/home/StaticRing";
+import { WheelOfHistory } from "@/components/home/WheelOfHistory";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { VideoFeature } from "@/components/home/VideoFeature";
 import { Section } from "@/components/Section";
@@ -23,7 +21,7 @@ function Tag({ children }: { children: React.ReactNode }) {
 }
 
 export default async function Home() {
-  const [items, offers] = await Promise.all([getGalleryItems(db), listOfferings(db)]);
+  const offers = await listOfferings(db);
   const fl = offers.find((o) => o.slug === flagship.slug);
   const eligibility = fl?.eligibility ?? "Exclusively for Club Mahindra members at Club Mahindra Udaipur.";
   const contact = config.contact;
@@ -152,8 +150,8 @@ export default async function Home() {
           <span className="placeholder-tag !left-auto !right-3 !top-auto bottom-3">Illustration · showcase photographs needed</span>
         </section>
 
-        {/* 05 — The interactive 3D gallery */}
-        <HomeStage items={items} ring={<StaticRing />} />
+        {/* 05 — The Wheel of History */}
+        <WheelOfHistory />
 
         {/* 06 — Original experience videos */}
         <Section id="videos" labelledBy="videos-h" wide>

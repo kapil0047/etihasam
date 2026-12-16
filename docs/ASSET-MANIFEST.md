@@ -13,7 +13,8 @@
 | Showcases | `public/media/showcase/*.jpg` | Gallery boards on etihasam.com |
 | Logo | `public/brand/etihasam-lockup.png`, `etihasam-icon.png`, `etihasam-wordmark.png`, pillar icons | etihasam.com transparent logo files, original colours |
 | Gold monument line art | `public/media/monument-lineart.png` | etihasam.com slider artwork, recoloured to champagne on transparency |
-| Ring/gallery set | `public/media/g/` (+ `md/`, `sm/`) | Built from the above; rebuild if sources change |
+| Story pages set | `public/media/g/` (+ `md/`, `sm/`) | Built from the above; used by `/stories/[slug]` |
+| Wheel of History | `public/images/wheel-of-history/` (fullscreen, `md/`, `thumb/`, `centre/`) | 18 historical images from Wikimedia Commons and The Met (licences in `docs/wheel-of-history-credits.md`), 6 frames from the client's own videos and etihasam.com, and the client's 360° Maharana Pratap on Chetak turntable |
 | Home scroll film | `public/media/film/` (`d/`, `m/`, posters, `still-*`) | The client's Legacy of Mewar film (`Boy_experiencing_virtual_histori…_1080p.mp4`, 1920×1080, 24 fps, 15 s), built by `scripts/dev/build-film-frames.py` |
 | Flagship image | `public/media/g/maharana.jpg` (+ `md/`, `sm/`), `public/media/film/flagship-maharana.jpg` | Frame 300 of the same film |
 

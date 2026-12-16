@@ -2,7 +2,7 @@
 
 Website, booking and reminder system for **Etihasam** (a brand of Artflix Private Limited), featuring the flagship experience *The Legacy of Maharana*.
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle ORM) · React Three Fiber for the immersive home layer.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle ORM) · GSAP ScrollTrigger for the home page's scroll film and Wheel of History.
 
 ---
 
@@ -10,12 +10,16 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle O
 
 * **Palette** — royal heritage tones matched to the film, defined once in `src/app/globals.css`: Deep Midnight `#07121C`, Imperial Navy `#102331`, Royal Charcoal `#151718`, Champagne Gold `#D6B77A`, Antique Brass `#AE8547`, Bhagwa Saffron `#DF7026`, Royal Burgundy `#57252D`, Warm Ivory `#F6F2E9` (`:root` tokens plus Tailwind `@theme` colours `navy`, `navy-2`, `deep`, `charcoal`, `champagne`, `antique`, `saffron`, `ivory`, `muted`, `dark`, `burgundy`). Legacy names (`ink`, `char`, `gold`…) map onto the same palette.
 * **Type** — Cormorant Garamond (display, italic accents via `<em className="accent">`), DM Sans (body) and Cinzel (`font-cinzel`, used sparingly for historical titles).
-* **Home page** — `src/app/page.tsx`, in order: navigation → the scroll film → the Etihasam experience → The Legacy of Maharana → how mixed reality works → Kumbhalgarh Fort → 3D gallery (`HomeStage`, lazy-mounted near the viewport) → original videos → craftsmanship → Club Mahindra Udaipur → our story and founders → vision and mission → booking and enquiries → footer.
+* **Home page** — `src/app/page.tsx`, in order: navigation → the scroll film → the Etihasam experience → The Legacy of Maharana → how mixed reality works → Kumbhalgarh Fort → the Wheel of History (`WheelOfHistory`) → original videos → craftsmanship → Club Mahindra Udaipur → our story and founders → vision and mission → booking and enquiries → footer.
 * **The scroll film** — `src/components/home/ScrollFilm.tsx`. The 15-second film (*From the present into the Legacy of Mewar*) is scrubbed by scroll on a canvas: forward, backward, and holding when scrolling stops. Six chapters with their text are timed to the footage in the `MAP` and `WIN` tables at the top of the file; the words are in `film` in `src/content/site.ts`. Frames load coarse-to-fine, nearest-first, and are decoded on demand into a small cache. Reduced motion, Save-Data, slow connections, very low-memory devices, `?lite=1` and no-JavaScript visitors get stacked stills instead (decided before first paint in `src/app/layout.tsx`).
 * **Rebuilding the film frames** — export every frame of a new cut with `ffmpeg -i film.mp4 -q:v 2 raw/%03d.jpg`, then `python -I scripts/dev/build-film-frames.py raw public/media/film`. It writes 360 desktop frames (`d/`, 1440×810 WebP), 180 portrait frames re-framed to follow the subject (`m/`, 720×1280), posters and the stills. If the cut changes length or timing, adjust `SRC_FRAMES`, `MAP` and the portrait centring keyframes (`CX` in the script).
 * **Content** — original etihasam.com copy (pillars, vision, mission, NYU journey, founders, showcases, videos, contact) lives in `original` in `src/content/site.ts`.
 * **Motion utilities** — `data-reveal` / `data-reveal="image"` (observer in `src/components/RevealObserver.tsx`), `data-magnetic` on primary buttons (desktop pointers only), `hover-zoom`.
-* **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (the film at 0–100% and every home section; `FILM_ONLY=1` for just the film), `node scripts/dev/film-checks.mjs` (static fallback, Skip, scrubbing frame times) and `node scripts/dev/screens.mjs <label>` (inner pages). Set `GL=sw` to force software WebGL for 3D gallery shots (slow).
+* **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (the film at 0–100% and every home section; `FILM_ONLY=1` for just the film), `node scripts/dev/film-checks.mjs` (static fallback, Skip, scrubbing frame times) and `node scripts/dev/screens.mjs <label>` (inner pages). `node scripts/dev/wheel-shots.mjs <outDir> <widths…>` and `node scripts/dev/wheel-checks.mjs` cover the Wheel of History (use `CHANNEL=msedge` for shots: Playwright's own Chromium cannot play the H.264 centre film).
+* **The Wheel of History** — home section 05, `src/components/home/WheelOfHistory.tsx` (+ `WheelLightbox`, `WheelBackdrop`). Three rings of photographs (10 / 8 / 6) around a turning Maharana Pratap on Chetak; scrolling turns them (outer and inner clockwise, middle counter-clockwise), hover or keyboard focus pauses a ring, drag or a sideways swipe turns them, and a card opens a fullscreen story (`?wheel=<slug>`, Back closes it). "Explore the Legacy" zooms through the centre into the first story. Phones also get a swipeable strip of the same 24 stories. Reduced motion: still rings, a still centre, no zoom.
+  * **Content and credits** — titles, stories, alt text and credits in `src/content/wheel.ts`; the public credits page is `/image-credits`; sources, licences and modifications are listed in `docs/wheel-of-history-credits.md` (regenerate with `node scripts/dev/write-wheel-credits.mts`).
+  * **Images** — untouched originals in `assets/wheel-of-history/originals/` (git-ignored, 80 MB); `node scripts/dev/build-wheel-images.mjs` (Sharp) writes `public/images/wheel-of-history/<slug>.webp` (fullscreen, 2400 px), `md/` (1280 px) and `thumb/` (ring panels, WebP + AVIF). To replace an image, drop the new original in that folder, point its entry in the script at it, re-run, and update its credit in `wheel.ts`.
+  * **Centre film** — `public/images/wheel-of-history/centre/maharana-chetak-720.mp4` / `-480.mp4` + poster, cut from the client's 360° turntable.
 
 ## Hosting (Vercel)
 
@@ -110,7 +114,7 @@ Running more than one of these at the same time is safe.
 | --- | --- |
 | Approved copy (hero, brand idea, flagship story, our story, journal) | `src/content/site.ts` |
 | Logo | `public/brand/etihasam-logo-original.png` (supplied file, shown on an ivory plaque). Add a transparent PNG/SVG variant here if one exists |
-| Photographs | `public/images/placeholders/*.jpg`, plus `sm/` (480 px) and `md/` (1024 px) copies. Replace each file with a real photo of the same name and crop, or put new files in `public/images/` and update the path in `src/content/site.ts`, `src/lib/ring-geometry.ts`, `src/lib/gallery.ts` or the offering's image in the staff area. See `docs/ASSET-MANIFEST.md` |
+| Photographs | `public/images/placeholders/*.jpg`, plus `sm/` (480 px) and `md/` (1024 px) copies. Replace each file with a real photo of the same name and crop, or put new files in `public/images/` and update the path in `src/content/site.ts`, `src/lib/gallery.ts` or the offering's image in the staff area. Wheel of History images: see above. See `docs/ASSET-MANIFEST.md` |
 | Share image | `public/og-default.jpg` (1200×630) |
 | Experiences, prices, eligibility | Staff area → Offerings (database) |
 | Venues, arrival instructions, reminder lead time | Staff area → Venues |

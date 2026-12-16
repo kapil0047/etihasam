@@ -106,6 +106,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/image-credits" className="hover:text-champagne">
+                Image credits
+              </Link>
+            </li>
+            <li>
               <Link href="/staff" className="hover:text-champagne">
                 Staff
               </Link>

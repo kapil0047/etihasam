@@ -39,7 +39,7 @@ export default async function StoryPage({ params }: Props) {
           index={index}
           total={items.length}
           titleId="story-title"
-          nav={{ kind: "links", prevHref: `/stories/${prev.slug}`, nextHref: `/stories/${next.slug}`, closeHref: `/?view=gallery` }}
+          nav={{ kind: "links", prevHref: `/stories/${prev.slug}`, nextHref: `/stories/${next.slug}`, closeHref: `/#gallery` }}
         />
       </main>
     </>
