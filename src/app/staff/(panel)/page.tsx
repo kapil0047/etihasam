@@ -27,7 +27,7 @@ export default async function StaffHome() {
           <Link key={label} href={href}>
             <Card className="h-full hover:border-ink/40">
               <p className="text-sm text-ink/70">{label}</p>
-              <p className={`mt-2 font-display text-5xl ${label.startsWith("Failed") && n > 0 ? "text-[#582b35]" : ""}`}>{n}</p>
+              <p className={`mt-2 font-display text-5xl ${label.startsWith("Failed") && n > 0 ? "text-[#57252d]" : ""}`}>{n}</p>
             </Card>
           </Link>
         ))}

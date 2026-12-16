@@ -26,7 +26,7 @@ export function Td({ children, className = "" }: { children?: React.ReactNode; c
   return <td className={`px-3 py-2.5 align-top ${className}`}>{children}</td>;
 }
 export function Badge({ tone = "neutral", children }: { tone?: "ok" | "warn" | "bad" | "neutral"; children: React.ReactNode }) {
-  const c = { ok: "bg-[#e3efe4] text-[#24502f]", warn: "bg-[#f4ead6] text-[#7a5c27]", bad: "bg-[#f3e4e6] text-[#582b35]", neutral: "bg-ivory-2 text-ink/80" }[tone];
+  const c = { ok: "bg-[#e3efe4] text-[#24502f]", warn: "bg-[#f4ead6] text-[#7a5c27]", bad: "bg-[#f3e4e6] text-[#57252d]", neutral: "bg-ivory-2 text-ink/80" }[tone];
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${c}`}>{children}</span>;
 }
 export function Flash({ msg }: { msg?: string }) {

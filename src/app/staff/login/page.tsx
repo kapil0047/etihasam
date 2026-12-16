@@ -22,7 +22,7 @@ export default async function StaffLogin({ searchParams }: { searchParams: Promi
         <LogoPlaque size="sm" />
         <h1 className="font-display text-3xl">Staff sign in</h1>
         {e && (
-          <p role="alert" className="rounded-md bg-[#f3e4e6] px-3 py-2 text-sm text-[#582b35]">
+          <p role="alert" className="rounded-md bg-[#f3e4e6] px-3 py-2 text-sm text-[#57252d]">
             {e}
           </p>
         )}

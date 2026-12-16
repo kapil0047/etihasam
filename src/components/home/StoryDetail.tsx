@@ -61,7 +61,7 @@ export function StoryDetail({
       </div>
 
       <div className="anim-detail-in mx-auto" style={{ maxWidth: "max(min(100%, (100svh - 320px) * 1.7778), 340px)" }}>
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md shadow-[0_0_0_1px_rgba(212,180,119,0.35),0_30px_80px_rgba(0,0,0,0.6)] sm:aspect-[16/9]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md shadow-[0_0_0_1px_rgba(214,183,122,0.35),0_30px_80px_rgba(0,0,0,0.6)] sm:aspect-[16/9]">
           <Image src={item.image} alt={item.alt} fill priority sizes="(min-width: 1180px) 1120px, 100vw" className="object-cover" />
           {item.placeholder && <span className="placeholder-tag">Development placeholder image</span>}
         </div>

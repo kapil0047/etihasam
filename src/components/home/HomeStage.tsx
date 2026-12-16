@@ -188,7 +188,7 @@ export function HomeStage({ items, ring }: { items: GalleryItem[]; ring: ReactNo
         className="absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 55% at 50% 46%, rgba(16,38,56,0.85), rgba(8,20,31,0.6) 45%, rgba(5,13,20,1) 75%)",
+            "radial-gradient(60% 55% at 50% 46%, rgba(16,35,49,0.85), rgba(7,18,28,0.6) 45%, rgba(5,13,20,1) 75%)",
         }}
       />
 

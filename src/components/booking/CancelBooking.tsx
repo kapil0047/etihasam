@@ -25,7 +25,7 @@ export function CancelBooking({ token, reference }: { token: string; reference: 
 
   return (
     <div className="mt-8">
-      <button type="button" className="btn border border-[#582b35]/40 text-[#582b35] hover:bg-[#f3e4e6]" onClick={() => dlg.current?.showModal()}>
+      <button type="button" className="btn border border-[#57252d]/40 text-[#57252d] hover:bg-[#f3e4e6]" onClick={() => dlg.current?.showModal()}>
         Cancel this booking
       </button>
       <dialog ref={dlg} aria-labelledby="cancel-h" className="m-auto w-[min(92vw,440px)] rounded-xl bg-ivory p-6 text-ink backdrop:bg-black/60">
@@ -34,7 +34,7 @@ export function CancelBooking({ token, reference }: { token: string; reference: 
         </h2>
         <p className="mt-2 text-sm text-ink/75">Your places will be released for other guests. This can&apos;t be undone.</p>
         {err && (
-          <p role="alert" className="mt-3 rounded-md bg-[#f3e4e6] px-3 py-2 text-sm text-[#582b35]">
+          <p role="alert" className="mt-3 rounded-md bg-[#f3e4e6] px-3 py-2 text-sm text-[#57252d]">
             {err}
           </p>
         )}
@@ -42,7 +42,7 @@ export function CancelBooking({ token, reference }: { token: string; reference: 
           <button type="button" className="btn border border-ink/20" onClick={() => dlg.current?.close()} autoFocus>
             Keep booking
           </button>
-          <button type="button" className="btn bg-[#582b35] text-white" onClick={cancel} disabled={busy}>
+          <button type="button" className="btn bg-[#57252d] text-white" onClick={cancel} disabled={busy}>
             {busy ? "Cancelling…" : "Yes, cancel"}
           </button>
         </div>

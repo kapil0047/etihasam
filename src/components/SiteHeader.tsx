@@ -33,7 +33,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     <>
     <header
       data-hidden={hidden || undefined}
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-soft)] data-[hidden]:-translate-y-full motion-reduce:data-[hidden]:translate-y-0 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-soft)] data-[hidden]:-translate-y-full motion-reduce:data-[hidden]:translate-y-0 ${
         solid ? "border-b border-white/[0.06] bg-navy/80 backdrop-blur-xl" : "border-b border-transparent bg-gradient-to-b from-deep/70 to-transparent"
       }`}
     >

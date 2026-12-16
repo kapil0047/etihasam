@@ -150,7 +150,7 @@ export function EnquiryForm({ kind, offeringSlug, offeringTitle, topic, choices,
         </label>
       </div>
       {error && (
-        <p id={`${fid}-err`} role="alert" className="rounded-md bg-[#f3e4e6] px-4 py-3 text-sm text-[#582b35]">
+        <p id={`${fid}-err`} role="alert" className="rounded-md bg-[#f3e4e6] px-4 py-3 text-sm text-[#57252d]">
           {error}
         </p>
       )}

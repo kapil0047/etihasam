@@ -58,7 +58,7 @@ function BookingCard({ v, token }: { v: ReturnType<typeof reservationView>; toke
         ].map(([k, val]) => (
           <div key={k} className="grid grid-cols-[8rem_1fr] gap-3 py-3">
             <dt className="text-ink/60">{k}</dt>
-            <dd className={k === "Status" && v.status === "cancelled" ? "font-semibold text-[#582b35]" : ""}>{val}</dd>
+            <dd className={k === "Status" && v.status === "cancelled" ? "font-semibold text-[#57252d]" : ""}>{val}</dd>
           </div>
         ))}
       </dl>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/content/site";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -12,6 +12,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
+const cinzel = Cinzel({ variable: "--font-cinzel-face", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 
 const siteUrl =
   process.env.SITE_URL ||
@@ -34,16 +35,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08141F",
+  themeColor: "#07121C",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${dmSans.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${cormorant.variable} ${dmSans.variable} ${cinzel.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Enables reveal animations only when JavaScript runs; content stays visible without it. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Before first paint: enable reveal animations only when JavaScript runs, and choose
+            the static film on reduced motion, Save-Data, ?lite=1 or very low-memory devices. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(d,n){d.classList.add('js');try{var c=n.connection||{},m=n.deviceMemory;if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/(^|[?&])lite=1/.test(location.search)||(m&&m<2)||/(^|-)2g$/.test(c.effectiveType||''))d.classList.add('film-static')}catch(e){}})(document.documentElement,navigator)",
+          }}
+        />
       </head>
       <body className="min-h-dvh bg-navy text-text">
         <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[100] btn btn-gold">

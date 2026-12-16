@@ -14,18 +14,20 @@
 | Logo | `public/brand/etihasam-lockup.png`, `etihasam-icon.png`, `etihasam-wordmark.png`, pillar icons | etihasam.com transparent logo files, original colours |
 | Gold monument line art | `public/media/monument-lineart.png` | etihasam.com slider artwork, recoloured to champagne on transparency |
 | Ring/gallery set | `public/media/g/` (+ `md/`, `sm/`) | Built from the above; rebuild if sources change |
+| Home scroll film | `public/media/film/` (`d/`, `m/`, posters, `still-*`) | The client's Legacy of Mewar film (`Boy_experiencing_virtual_histori…_1080p.mp4`, 1920×1080, 24 fps, 15 s), built by `scripts/dev/build-film-frames.py` |
+| Flagship image | `public/media/g/maharana.jpg` (+ `md/`, `sm/`), `public/media/film/flagship-maharana.jpg` | Frame 300 of the same film |
 
 **Illustration (development art, replace when photography exists):** `public/media/art/kumbhalgarh/*.svg` and `kumbhalgarh.jpg`, drawn by `scripts/dev/paint-kumbhalgarh.py`. Labelled on the page as an illustration.
 
 ### Priority shots still needed
 
-1. **Hero: an Indian boy (about 10–13) wearing the headset.** No such image exists in the client material; the hero currently uses real footage of an adult visitor at Udaipur City Palace. Commission:
+1. ~~Hero: an Indian boy wearing the headset~~ — now covered by the client's film. For future cuts, keep the same composition rules:
    * *Desktop 3:4 portrait, 2400 px tall, and a 9:16 mobile version, both as a 6–8 s 1080p loop (no camera shake) plus a still.*
    * Pose: three-quarter view, looking slightly upward, one hand raised as if touching something in front of him; headset is the actual device Etihasam uses, clean and lit.
    * Setting: a sandstone arch or corridor (Udaipur City Palace or Kumbhalgarh with permission), warm late-afternoon light from camera left, deep shadow behind so navy UI can sit over it.
    * Keep face, headset and both hands in the upper two-thirds of the frame (the lower third carries text on phones).
    * Guardian consent required.
-2. **Approved Maharana Pratap artwork / production still** for the flagship (replaces `stage-figure.jpg`).
+2. ~~Maharana Pratap artwork for the flagship~~ — now a frame of the client's film. A production still from the actual headset experience would still be welcome for the experience page.
 3. **Founder portraits** of Dhruvraj Singh Rathore and Priya Rathore, 4:5, neutral background. Until supplied, monograms are shown. Add the paths to `original.founders[].photo` in `src/content/site.ts`.
 4. **Kumbhalgarh Fort showcase photographs** (event day, Maharana Pratap Jayanti) to replace the illustration.
 5. **Club Mahindra Udaipur** venue photographs (with the resort's permission).

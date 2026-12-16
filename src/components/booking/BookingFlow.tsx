@@ -430,7 +430,7 @@ export function BookingFlow({ offering, initial }: { offering: Offering; initial
           </div>
 
           {msg && (
-            <p role={msg.tone === "err" ? "alert" : "status"} className={`rounded-md px-4 py-3 text-sm ${msg.tone === "err" ? "bg-[#f3e4e6] text-[#582b35]" : "bg-[#e3efe4] text-[#24502f]"}`}>
+            <p role={msg.tone === "err" ? "alert" : "status"} className={`rounded-md px-4 py-3 text-sm ${msg.tone === "err" ? "bg-[#f3e4e6] text-[#57252d]" : "bg-[#e3efe4] text-[#24502f]"}`}>
               {msg.text}
             </p>
           )}

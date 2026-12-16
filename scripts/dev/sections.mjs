@@ -1,7 +1,7 @@
-// Captures the home page scene by scene and section by section.
+// Captures the home page film chapter by chapter and section by section.
 //   node scripts/dev/sections.mjs <label> [width] [height] [baseUrl] [query]
-// Writes docs/screenshots/<label>/home-<width>-scene-N.png for the five
-// story scenes, and home-<width>-NN-<id>.png for each following section.
+// Writes docs/screenshots/<label>/home-<width>-film-PPP.png at six points of the
+// film, and home-<width>-NN-<id>.png for each following section (skip those with FILM_ONLY=1).
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -23,20 +23,27 @@ page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 await page.goto(base + "/" + query, { waitUntil: "networkidle", timeout: 90_000 }).catch(() => {});
 await page.waitForTimeout(2500);
 
-const scenes = [0, 0.26, 0.5, 0.74, 0.96];
-for (const [i, f] of scenes.entries()) {
+// The film at 0, 20, 40, 60, 80 and 100% of its scroll length. Each step waits until
+// the eased progress has settled and the exact frame is on the canvas.
+for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
   await page.evaluate((f) => {
-    const s = document.getElementById("story");
-    window.scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * f);
+    const s = document.getElementById("film");
+    window.scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * f, behavior: "instant" });
   }, f);
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: path.join(out, `home-${width}-scene-${i + 1}.png`), timeout: 120_000 });
+  await page.waitForTimeout(2200);
+  await page.screenshot({ path: path.join(out, `home-${width}-film-${String(Math.round(f * 100)).padStart(3, "0")}.png`), timeout: 120_000 });
 }
 
+if (process.env.FILM_ONLY) {
+  if (errors.length) console.log("errors:", [...new Set(errors)].slice(0, 8));
+  await browser.close();
+  console.log("Saved to", out);
+  process.exit(0);
+}
 const ids = await page.$$eval("main > section", (els) => els.map((e, i) => e.id || `section-${i}`));
 let n = 0;
 for (const id of ids) {
-  if (id === "story") continue;
+  if (id === "film") continue;
   n++;
   const loc = page.locator("main > section").nth(ids.indexOf(id));
   await loc.scrollIntoViewIfNeeded();

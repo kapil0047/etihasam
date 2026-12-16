@@ -6,14 +6,16 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL (Drizzle O
 
 ---
 
-## Design system and home page (December 2026 redesign)
+## Design system and home page (December 2026: the Mewar film)
 
-* **Palette** — Royal Midnight and Champagne Gold, defined once in `src/app/globals.css` (`:root` tokens plus Tailwind `@theme` colours `navy`, `navy-2`, `deep`, `champagne`, `antique`, `ivory`, `muted`, `dark`, `burgundy`). Legacy names (`ink`, `char`, `gold`…) map onto the same palette.
-* **Type** — Cormorant Garamond (display, italic accents via `<em className="accent">`) and DM Sans (body).
-* **Home page** — `src/app/page.tsx`, in order: navigation → cinematic scroll story (`src/components/home/CinematicStory.tsx`, GSAP ScrollTrigger, five scenes, Skip button, static fallback for reduced motion / Save-Data / `?lite=1`) → 3D gallery (`HomeStage`, lazy-mounted near the viewport) → flagship → How History Comes Alive → original videos → Kumbhalgarh → craft → Club Mahindra Udaipur → vision and mission → founders and journey → booking and enquiries → footer.
+* **Palette** — royal heritage tones matched to the film, defined once in `src/app/globals.css`: Deep Midnight `#07121C`, Imperial Navy `#102331`, Royal Charcoal `#151718`, Champagne Gold `#D6B77A`, Antique Brass `#AE8547`, Bhagwa Saffron `#DF7026`, Royal Burgundy `#57252D`, Warm Ivory `#F6F2E9` (`:root` tokens plus Tailwind `@theme` colours `navy`, `navy-2`, `deep`, `charcoal`, `champagne`, `antique`, `saffron`, `ivory`, `muted`, `dark`, `burgundy`). Legacy names (`ink`, `char`, `gold`…) map onto the same palette.
+* **Type** — Cormorant Garamond (display, italic accents via `<em className="accent">`), DM Sans (body) and Cinzel (`font-cinzel`, used sparingly for historical titles).
+* **Home page** — `src/app/page.tsx`, in order: navigation → the scroll film → the Etihasam experience → The Legacy of Maharana → how mixed reality works → Kumbhalgarh Fort → 3D gallery (`HomeStage`, lazy-mounted near the viewport) → original videos → craftsmanship → Club Mahindra Udaipur → our story and founders → vision and mission → booking and enquiries → footer.
+* **The scroll film** — `src/components/home/ScrollFilm.tsx`. The 15-second film (*From the present into the Legacy of Mewar*) is scrubbed by scroll on a canvas: forward, backward, and holding when scrolling stops. Six chapters with their text are timed to the footage in the `MAP` and `WIN` tables at the top of the file; the words are in `film` in `src/content/site.ts`. Frames load coarse-to-fine, nearest-first, and are decoded on demand into a small cache. Reduced motion, Save-Data, slow connections, very low-memory devices, `?lite=1` and no-JavaScript visitors get stacked stills instead (decided before first paint in `src/app/layout.tsx`).
+* **Rebuilding the film frames** — export every frame of a new cut with `ffmpeg -i film.mp4 -q:v 2 raw/%03d.jpg`, then `python -I scripts/dev/build-film-frames.py raw public/media/film`. It writes 360 desktop frames (`d/`, 1440×810 WebP), 180 portrait frames re-framed to follow the subject (`m/`, 720×1280), posters and the stills. If the cut changes length or timing, adjust `SRC_FRAMES`, `MAP` and the portrait centring keyframes (`CX` in the script).
 * **Content** — original etihasam.com copy (pillars, vision, mission, NYU journey, founders, showcases, videos, contact) lives in `original` in `src/content/site.ts`.
 * **Motion utilities** — `data-reveal` / `data-reveal="image"` (observer in `src/components/RevealObserver.tsx`), `data-magnetic` on primary buttons (desktop pointers only), `hover-zoom`.
-* **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (home scene by scene) and `node scripts/dev/screens.mjs <label>` (inner pages). Set `GL=sw` to force software WebGL for 3D gallery shots (slow).
+* **Screenshots** — `node scripts/dev/sections.mjs <label> <width> <height>` (the film at 0–100% and every home section; `FILM_ONLY=1` for just the film), `node scripts/dev/film-checks.mjs` (static fallback, Skip, scrubbing frame times) and `node scripts/dev/screens.mjs <label>` (inner pages). Set `GL=sw` to force software WebGL for 3D gallery shots (slow).
 
 ## Hosting (Vercel)
 

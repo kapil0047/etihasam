@@ -15,6 +15,13 @@
       "when": 1797318000000,
       "tag": "0001_remove_hospitality",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797400000000,
+      "tag": "0002_flagship_image",
+      "breakpoints": true
     }
   ]
 }

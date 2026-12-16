@@ -8,7 +8,7 @@ import { flagship, howItWorks, original } from "@/content/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StickyBookBar } from "@/components/StickyBookBar";
-import { CinematicStory } from "@/components/home/CinematicStory";
+import { ScrollFilm } from "@/components/home/ScrollFilm";
 import { HomeStage } from "@/components/home/HomeStage";
 import { StaticRing } from "@/components/home/StaticRing";
 import { HowItWorks } from "@/components/home/HowItWorks";
@@ -30,22 +30,47 @@ export default async function Home() {
 
   return (
     <>
-      {/* 01 — Minimal premium navigation */}
+      {/* Navigation */}
       <SiteHeader overlay />
       <main id="main" className="pb-24 md:pb-0">
-        {/* 02–03 — The boy in the headset, and the cinematic passage into history */}
-        <CinematicStory />
+        {/* Chapters I–VI — the film: from the present into the Legacy of Mewar */}
+        <ScrollFilm />
 
-        {/* 04 — The interactive historical gallery */}
-        <HomeStage items={items} ring={<StaticRing />} />
+        {/* 01 — The Etihasam experience */}
+        <section id="experience" tabIndex={-1} aria-labelledby="experience-h" className="relative overflow-hidden bg-navy outline-none">
+          <div aria-hidden className="gold-rule absolute inset-x-0 top-0" />
+          <div className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 md:py-36 lg:px-12">
+            <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
+              <div data-reveal>
+                <p className="eyebrow">The Etihasam experience</p>
+                <h2 id="experience-h" className="mt-5 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl">
+                  A <span className="whitespace-nowrap">one-of-a-kind</span> <em className="accent whitespace-nowrap">mixed-reality</em> experience.
+                </h2>
+                <p className="mt-7 max-w-xl text-lg leading-relaxed text-text/85">{original.oneOfAKind.sub}</p>
+              </div>
+              <div data-reveal className="lg:pt-24">
+                <p className="font-cinzel text-sm uppercase tracking-[0.3em] text-champagne">{original.thirdEye.headline}</p>
+                <p className="mt-5 text-lg leading-relaxed text-muted">{original.thirdEye.body}</p>
+              </div>
+            </div>
+            <ul className="mt-20 grid gap-12 md:grid-cols-3 md:gap-10">
+              {original.pillars.map((p, i) => (
+                <li key={p.key} className="border-t border-champagne/25 pt-8" data-reveal style={{ "--reveal-delay": `${i * 0.1}s` } as React.CSSProperties}>
+                  <Image src={p.icon} alt="" width={64} height={64} className="h-12 w-auto" />
+                  <h3 className="mt-6 font-cinzel text-2xl tracking-[0.08em]">{p.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-        {/* 05 — The Legacy of Maharana */}
+        {/* 02 — The Legacy of Maharana */}
         <section aria-labelledby="flagship-h" className="navy-glow relative overflow-hidden">
           <div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-24 sm:px-8 md:py-36 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-20 lg:px-12">
             <div data-reveal="image" className="frame-gold relative aspect-[16/11] overflow-hidden rounded-[6px]">
-              <Image src="/media/g/stage-figure.jpg" alt="Placeholder: a warrior figure in a beam of warm stage light" fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-deep/50 to-transparent" />
-              <Tag>Placeholder · approved Maharana Pratap artwork needed</Tag>
+              <Image src="/media/film/flagship-maharana.jpg" alt="Maharana Pratap in armour and saffron turban beside his horse, from The Legacy of Maharana film" fill sizes="(min-width: 1024px) 56vw, 100vw" className="object-cover object-[40%_center] transition-transform duration-[1.6s] ease-[var(--ease-out-soft)] hover:scale-[1.03]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-deep/40 to-transparent" />
             </div>
             <div data-reveal>
               <p className="eyebrow">{flagship.eyebrow}</p>
@@ -89,7 +114,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 06 — How the experience works */}
+        {/* 03 — How mixed reality works */}
         <Section id="how-it-works" tone="deep" labelledBy="how-h">
           <div className="mb-16 max-w-3xl md:mb-20" data-reveal>
             <p className="eyebrow">{howItWorks.eyebrow}</p>
@@ -101,7 +126,36 @@ export default async function Home() {
           <HowItWorks />
         </Section>
 
-        {/* 07 — Original experience videos (and where Etihasam has been shown) */}
+        {/* 04 — Kumbhalgarh Fort */}
+        <section id="kumbhalgarh" aria-labelledby="kum-h" className="relative isolate overflow-hidden bg-deep">
+          <div className="absolute inset-0 -z-10" data-reveal="image">
+            <Image src="/media/art/kumbhalgarh.jpg" alt="" fill sizes="100vw" className="object-cover opacity-80" />
+          </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/80 to-deep/10" />
+          <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-deep to-transparent" />
+          <div className="mx-auto max-w-[1500px] px-5 py-28 sm:px-8 md:py-40 lg:px-12">
+            <div className="max-w-2xl" data-reveal>
+              <p className="eyebrow">{flagship.kumbhalgarh.eyebrow}</p>
+              <h2 id="kum-h" className="mt-5 text-5xl sm:text-6xl lg:text-7xl">
+                Where his story began, the <em className="accent">legend</em> came alive.
+              </h2>
+              <p className="mt-7 text-lg leading-relaxed text-text/85">{flagship.kumbhalgarh.paragraphs[0]}</p>
+              <p className="mt-4 leading-relaxed text-muted">{flagship.kumbhalgarh.paragraphs[1]}</p>
+              <p className="mt-4 leading-relaxed text-muted">{flagship.kumbhalgarh.paragraphs[4]}</p>
+              <p className="mt-8 font-display text-2xl italic text-champagne">{flagship.kumbhalgarh.closer}</p>
+              <p className="mt-8 border-l border-champagne/40 pl-4 text-sm text-muted">{flagship.kumbhalgarh.note}</p>
+              <Link href="/experiences/the-legacy-of-maharana#kumbhalgarh" className="btn-link mt-6">
+                The full Kumbhalgarh story <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+          <span className="placeholder-tag !left-auto !right-3 !top-auto bottom-3">Illustration · showcase photographs needed</span>
+        </section>
+
+        {/* 05 — The interactive 3D gallery */}
+        <HomeStage items={items} ring={<StaticRing />} />
+
+        {/* 06 — Original experience videos */}
         <Section id="videos" labelledBy="videos-h" wide>
           <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
             <div className="max-w-2xl">
@@ -140,33 +194,7 @@ export default async function Home() {
           </ul>
         </Section>
 
-        {/* 08 — Kumbhalgarh Fort showcase */}
-        <section id="kumbhalgarh" aria-labelledby="kum-h" className="relative isolate overflow-hidden bg-deep">
-          <div className="absolute inset-0 -z-10" data-reveal="image">
-            <Image src="/media/art/kumbhalgarh.jpg" alt="" fill sizes="100vw" className="object-cover opacity-80" />
-          </div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/80 to-deep/10" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-deep to-transparent" />
-          <div className="mx-auto max-w-[1500px] px-5 py-28 sm:px-8 md:py-40 lg:px-12">
-            <div className="max-w-2xl" data-reveal>
-              <p className="eyebrow">{flagship.kumbhalgarh.eyebrow}</p>
-              <h2 id="kum-h" className="mt-5 text-5xl sm:text-6xl lg:text-7xl">
-                Where his story began, the <em className="accent">legend</em> came alive.
-              </h2>
-              <p className="mt-7 text-lg leading-relaxed text-text/85">{flagship.kumbhalgarh.paragraphs[0]}</p>
-              <p className="mt-4 leading-relaxed text-muted">{flagship.kumbhalgarh.paragraphs[1]}</p>
-              <p className="mt-4 leading-relaxed text-muted">{flagship.kumbhalgarh.paragraphs[4]}</p>
-              <p className="mt-8 font-display text-2xl italic text-champagne">{flagship.kumbhalgarh.closer}</p>
-              <p className="mt-8 border-l border-champagne/40 pl-4 text-sm text-muted">{flagship.kumbhalgarh.note}</p>
-              <Link href="/experiences/the-legacy-of-maharana#kumbhalgarh" className="btn-link mt-6">
-                The full Kumbhalgarh story <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </div>
-          <span className="placeholder-tag !left-auto !right-3 !top-auto bottom-3">Illustration · showcase photographs needed</span>
-        </section>
-
-        {/* 09 — Artistry and craftsmanship */}
+        {/* 07 — Behind the craftsmanship */}
         <Section id="craft" labelledBy="craft-h" wide>
           <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end" data-reveal>
             <div>
@@ -198,7 +226,7 @@ export default async function Home() {
           </p>
         </Section>
 
-        {/* 10 — Club Mahindra Udaipur */}
+        {/* 08 — Club Mahindra Udaipur */}
         <section id="club-mahindra" aria-labelledby="cm-h" className="bg-navy-2">
           <div className="mx-auto grid max-w-[1500px] gap-12 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20 lg:px-12">
             <div data-reveal className="lg:order-2">
@@ -230,41 +258,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 11 — Vision and mission (ivory) */}
-        <Section id="vision" tone="ivory" labelledBy="vision-h">
-          <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
-            <div data-reveal>
-              <p className="eyebrow">Our vision</p>
-              <h2 id="vision-h" className="mt-5 text-4xl leading-[1.1] text-dark sm:text-5xl">
-                Aware of our past, conscious of our present, sensible towards our <em className="accent">future.</em>
-              </h2>
-              <p className="mt-7 text-lg leading-relaxed text-dark/80">{original.vision}</p>
-            </div>
-            <div data-reveal>
-              <p className="eyebrow">Our mission</p>
-              <p className="mt-5 font-display text-2xl text-dark sm:text-3xl">{original.mission.lead}</p>
-              <ol className="mt-6 space-y-5">
-                {original.mission.points.map((m, i) => (
-                  <li key={m} className="grid grid-cols-[2.5rem_1fr] gap-2 border-t border-dark/15 pt-5 text-dark/80">
-                    <span className="font-display text-2xl italic text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="leading-relaxed">{m}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <ul className="mt-20 grid gap-px overflow-hidden rounded-[6px] bg-dark/10 md:grid-cols-3">
-            {original.pillars.map((p, i) => (
-              <li key={p.key} className="bg-ivory p-8 lg:p-10" data-reveal style={{ "--reveal-delay": `${i * 0.1}s` } as React.CSSProperties}>
-                <Image src={p.icon} alt="" width={64} height={64} className="h-14 w-auto" />
-                <h3 className="mt-6 text-3xl text-dark">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-dark/75">{p.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        {/* 12 — Founders and our story */}
+        {/* 09 — Our story and founders */}
         <section id="founders" aria-labelledby="founders-h" className="bg-[#efe9dd] text-dark on-ivory">
           <div className="mx-auto max-w-[1360px] px-5 py-24 sm:px-8 md:py-32 lg:px-12">
             <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
@@ -306,7 +300,32 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 13 — Booking and enquiries */}
+        {/* 10 — Vision and mission */}
+        <Section id="vision" tone="char" labelledBy="vision-h">
+          <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+            <div data-reveal>
+              <p className="eyebrow">Our vision</p>
+              <h2 id="vision-h" className="mt-5 text-4xl leading-[1.1] sm:text-5xl">
+                Aware of our past, conscious of our present, sensible towards our <em className="accent">future.</em>
+              </h2>
+              <p className="mt-7 text-lg leading-relaxed text-text/80">{original.vision}</p>
+            </div>
+            <div data-reveal>
+              <p className="eyebrow">Our mission</p>
+              <p className="mt-5 font-display text-2xl sm:text-3xl">{original.mission.lead}</p>
+              <ol className="mt-6 space-y-5">
+                {original.mission.points.map((m, i) => (
+                  <li key={m} className="grid grid-cols-[2.5rem_1fr] gap-2 border-t border-white/12 pt-5 text-text/80">
+                    <span className="font-display text-2xl italic text-champagne">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="leading-relaxed">{m}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Section>
+
+        {/* 11 — Booking and enquiries */}
         <Section id="book" tone="ivory" labelledBy="book-h">
           <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div data-reveal>
@@ -356,7 +375,7 @@ export default async function Home() {
           </div>
         </Section>
       </main>
-      {/* 14 — Premium footer */}
+      {/* 12 — Footer */}
       <SiteFooter />
       <StickyBookBar label="Check Availability" note="Legacy of Maharana · Udaipur" showAfter={600} />
     </>

@@ -33,7 +33,7 @@ export function FallbackGallery({ items, onOpen }: { items: GalleryItem[]; onOpe
                       e.preventDefault();
                       onOpen(it.slug);
                     }}
-                    className="group relative block w-[min(62vw,300px)] overflow-hidden rounded-[4px] bg-char-2 shadow-[0_0_0_1px_rgba(212,180,119,0.35),0_14px_40px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
+                    className="group relative block w-[min(62vw,300px)] overflow-hidden rounded-[4px] bg-char-2 shadow-[0_0_0_1px_rgba(214,183,122,0.35),0_14px_40px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-1 focus-visible:-translate-y-1"
                   >
                     <span className="relative block aspect-[16/10]">
                       <Image src={it.image.replace(/\/([^/]+\.jpg)$/, "/sm/$1")} alt="" fill sizes="300px" className="object-cover opacity-90 transition-opacity group-hover:opacity-100" />
@@ -54,7 +54,7 @@ export function FallbackGallery({ items, onOpen }: { items: GalleryItem[]; onOpe
       </nav>
       {/* Point of scale: a small neutral figure on the lit floor */}
       <svg aria-hidden viewBox="0 0 40 100" className="pointer-events-none absolute bottom-[86px] left-1/2 h-16 -translate-x-1/2 opacity-80 md:bottom-6 md:h-20">
-        <ellipse cx="20" cy="96" rx="16" ry="3" fill="rgba(212,180,119,0.35)" />
+        <ellipse cx="20" cy="96" rx="16" ry="3" fill="rgba(214,183,122,0.35)" />
         <circle cx="20" cy="12" r="7" fill="#1a2c3d" />
         <path d="M11 24 Q20 19 29 24 L31 58 L26 58 L25 94 L21 94 L20 62 L19 94 L15 94 L14 58 L9 58 Z" fill="#1a2c3d" />
       </svg>

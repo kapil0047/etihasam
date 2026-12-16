@@ -28,7 +28,7 @@ export function StickyBookBar({
   return (
     <div
       data-shown={shown || undefined}
-      className="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-champagne/15 bg-deep/85 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-500 ease-[var(--ease-out-soft)] data-[shown]:translate-y-0 md:hidden"
+      className="sticky-book fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-champagne/15 bg-deep/85 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-500 ease-[var(--ease-out-soft)] data-[shown]:translate-y-0 md:hidden"
     >
       <div className="flex items-center gap-3">
         {note && <p className="min-w-0 flex-1 truncate text-xs text-muted">{note}</p>}

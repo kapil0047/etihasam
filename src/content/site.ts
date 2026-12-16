@@ -31,20 +31,44 @@ export const primaryNav = [
   { href: "/contact", label: "Contact" },
 ];
 
-/** The cinematic scroll story that opens the home page. */
-export const story = {
-  label: "Cinematic mixed reality",
-  headline: ["Step Into", "History."],
-  description:
-    "Experience India's extraordinary heritage through cinematic mixed reality, where legendary stories unfold around you.",
-  primary: { label: "Experience the Story", href: "#story-discovery" },
-  secondary: { label: "Check Availability", href: "/book/the-legacy-of-maharana" },
-  discovery: "What if you could walk inside history?",
-  lens: "Through the lens, the room falls away.",
-  past: ["Some stories deserve more than to be told.", "They deserve to be lived."],
-  legendEyebrow: "Etihasam's flagship experience",
-  legendTitle: "The Legacy of Maharana",
-  legendLines: ["A legendary story.", "A new way to experience history."],
+/**
+ * The scroll-driven film that opens the home page: From the present into the
+ * Legacy of Mewar. Chapter timings are tied to the footage in
+ * src/components/home/ScrollFilm.tsx.
+ */
+export const film = {
+  chapters: [
+    { n: "I", name: "The Present" },
+    { n: "II", name: "The Discovery" },
+    { n: "III", name: "Through the Headset" },
+    { n: "IV", name: "The Land of Mewar" },
+    { n: "V", name: "The Legend" },
+    { n: "VI", name: "The Grand Reveal" },
+  ],
+  present: {
+    brand: "Etihasam",
+    headline: ["Step Into", "History."],
+    body: "A cinematic mixed-reality journey through India's extraordinary heritage.",
+    primary: { label: "Explore the Experience", href: "/experiences/the-legacy-of-maharana" },
+    secondary: { label: "Check Availability", href: "/book/the-legacy-of-maharana" },
+  },
+  discovery: ["What if history", "could surround you?"],
+  mewar: { lines: ["Mewar."], sub: "A Land of Unyielding Courage." },
+  legend: ["Some legends", "never fade."],
+  reveal: {
+    eyebrow: "Now showing · Club Mahindra Udaipur",
+    title: ["The Legacy of", "Maharana Pratap"],
+    body: ["Some stories deserve more than to be told.", "They deserve to be lived."],
+    primary: { label: "Book Your Experience", href: "/book/the-legacy-of-maharana" },
+    secondary: { label: "Discover the Story", href: "/experiences/the-legacy-of-maharana" },
+  },
+  stillAlt: {
+    present: "A boy wearing a mixed-reality headset in a dark room, golden light gathering at the lenses.",
+    discovery: "A Rajasthani fort with Bhagwa flags forms around the boy as he looks through the headset.",
+    mewar: "The hills of Mewar at sunset, with a camp, horses and Bhagwa flags.",
+    legend: "The silhouette of Maharana Pratap and his horse emerging from the dust.",
+    reveal: "Maharana Pratap in armour and saffron turban beside his horse, under a Bhagwa flag.",
+  },
 };
 
 /** How a visit works: three chapters, told with real client footage. */

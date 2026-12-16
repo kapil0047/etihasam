@@ -26,7 +26,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
     redirect("/staff/login");
   }
   return (
-    <div className="min-h-dvh bg-[#f7f4ed] text-ink on-ivory">
+    <div className="min-h-dvh bg-[#f6f2e9] text-ink on-ivory">
       <header className="border-b border-ink/10 bg-ink text-ivory">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-4 px-5 py-3">
           <Link href="/staff" className="font-display text-2xl">

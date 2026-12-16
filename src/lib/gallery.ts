@@ -49,8 +49,8 @@ export async function getGalleryItems(db: DB): Promise<GalleryItem[]> {
       slug: "the-legacy-of-maharana",
       kicker: "Flagship · Screening now",
       title: "The Legacy of Maharana",
-      image: `${G}/stage-figure.jpg`,
-      alt: "Placeholder: a warrior figure in a beam of warm stage light",
+      image: `${G}/maharana.jpg`,
+      alt: "Maharana Pratap in armour and saffron turban beside his horse, from The Legacy of Maharana film",
       summary: `${flagship.question} ${flagship.body[1]}`,
       facts: [
         ["Venue", fl?.venue?.name ?? "Club Mahindra Udaipur"],
@@ -60,7 +60,7 @@ export async function getGalleryItems(db: DB): Promise<GalleryItem[]> {
       ],
       action: { label: "Check available slots", href: BOOK, kind: "book" },
       secondary: { label: "Explore the experience", href: FLAGSHIP_PAGE, kind: "read" },
-      placeholder: true,
+      placeholder: false,
     },
     {
       slug: "kumbhalgarh-fort",

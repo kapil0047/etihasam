@@ -125,7 +125,7 @@ async function makePanelTexture(item: GalleryItem, index: number) {
   try {
     await document.fonts.load(`500 70px ${serif}`);
   } catch {}
-  ctx.fillStyle = "#d4b477";
+  ctx.fillStyle = "#d6b77a";
   ctx.font = `500 22px ${sans}`;
   ctx.fillText(`${String(index + 1).padStart(2, "0")}  ·  ${item.kicker.toUpperCase()}`.slice(0, 60), 44, 66);
   ctx.fillStyle = "#f5f3ee";
@@ -142,7 +142,7 @@ function floorTexture() {
   c.width = c.height = 512;
   const ctx = c.getContext("2d")!;
   const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
-  g.addColorStop(0, "rgba(212,180,119,0.95)");
+  g.addColorStop(0, "rgba(214,183,122,0.95)");
   g.addColorStop(0.16, "rgba(120,104,82,0.7)");
   g.addColorStop(0.5, "rgba(22,46,66,0.55)");
   g.addColorStop(1, "rgba(5,13,20,0)");
@@ -391,7 +391,7 @@ function Ring({ textures, groupRef }: { textures: Record<string, THREE.Texture>;
   const panels = useMemo(() => ringPanels(), []);
   const plane = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
   const edgeMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#d4b477"), transparent: true, opacity: 0.6, fog: false }),
+    () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#d6b77a"), transparent: true, opacity: 0.6, fog: false }),
     [],
   );
   const mats = useMemo(
@@ -611,10 +611,10 @@ function GalleryPanel({
             <meshStandardMaterial ref={mat} map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={0.55} roughness={0.55} metalness={0.05} />
           </mesh>
           <mesh geometry={plane} position={[0, slot.h / 2 + 0.012, 0.004]} scale={[slot.w, 0.024, 1]}>
-            <meshBasicMaterial ref={edge} color="#d4b477" transparent opacity={0.5} />
+            <meshBasicMaterial ref={edge} color="#d6b77a" transparent opacity={0.5} />
           </mesh>
           <mesh geometry={plane} position={[0, -slot.h / 2 - 0.01, 0.004]} scale={[slot.w, 0.014, 1]}>
-            <meshBasicMaterial color="#b48b45" transparent opacity={0.55} />
+            <meshBasicMaterial color="#ae8547" transparent opacity={0.55} />
           </mesh>
         </group>
       </group>
