@@ -33,7 +33,7 @@ export default async function StoryPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="min-h-dvh">
+      <main id="main" className="night min-h-dvh bg-navy">
         <StoryDetail
           item={items[index]}
           index={index}

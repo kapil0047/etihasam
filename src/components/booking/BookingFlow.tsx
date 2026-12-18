@@ -75,7 +75,13 @@ export function BookingFlow({ offering, initial }: { offering: Offering; initial
     return () => window.clearInterval(id);
   }, [step, refresh]);
 
+  // Move focus to the new step's heading when the step changes — not on the
+  // first render, so a page that embeds the flow (the home page) does not
+  // jump to it on load.
+  const shownStep = useRef(step);
   useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
     headingRef.current?.focus();
   }, [step]);
 
@@ -265,7 +271,7 @@ export function BookingFlow({ offering, initial }: { offering: Offering; initial
                     aria-label={`${f.long}: ${status}`}
                     onClick={() => setDay(d.day)}
                     className={`flex min-w-[4.6rem] shrink-0 snap-start flex-col items-center rounded-xl border px-2 py-2.5 transition-colors ${
-                      sel ? "border-ink bg-ink text-ivory" : fits ? "border-ink/20 bg-white hover:border-ink/50" : "border-ink/10 bg-ivory-2 text-ink/45"
+                      sel ? "border-burgundy bg-burgundy text-ivory shadow-[0_0_0_3px_#faf4ec,0_0_0_4px_rgb(175_121_47/0.7)]" : fits ? "border-antique/45 bg-[#fffaf2] hover:border-burgundy/60" : "border-ink/10 bg-ivory-2 text-ink/45"
                     }`}
                   >
                     <span className="text-xs uppercase">{f.wd}</span>
@@ -306,7 +312,7 @@ export function BookingFlow({ offering, initial }: { offering: Offering; initial
                         disabled={!fits}
                         onClick={() => chooseSlot(s.id)}
                         className={`flex min-h-14 w-full items-center justify-between rounded-xl border px-3.5 text-left transition-colors ${
-                          sel ? "border-ink bg-ink text-ivory" : fits ? "border-ink/20 bg-white hover:border-ink/60" : "cursor-not-allowed border-ink/10 bg-ivory-2 text-ink/45"
+                          sel ? "border-burgundy bg-burgundy text-ivory shadow-[0_0_0_3px_#faf4ec,0_0_0_4px_rgb(175_121_47/0.7)]" : fits ? "border-antique/45 bg-[#fffaf2] hover:border-burgundy/60" : "cursor-not-allowed border-ink/10 bg-ivory-2 text-ink/45"
                         }`}
                       >
                         <span className={`text-lg font-semibold tabular-nums ${s.state === "past" ? "line-through" : ""}`}>{s.time}</span>

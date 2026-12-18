@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { nav } from "@/content/site";
+import { FloralRule } from "./Ornaments";
 
-/** Full-screen menu built on the native <dialog> (focus trap, Escape, inert background). */
+/** Full-screen menu on the native <dialog> (focus trap, Escape, inert page).
+    Links sit low in the panel so they are reachable with one thumb. */
 export function MenuButton() {
   const ref = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
@@ -15,55 +17,48 @@ export function MenuButton() {
 
   return (
     <>
-      <button
-        type="button"
-        className="btn btn-ghost !min-h-[40px] !px-4 text-sm"
-        aria-haspopup="dialog"
-        onClick={() => ref.current?.showModal()}
-      >
+      <button type="button" className="btn btn-ghost !min-h-[44px] !px-4 text-[0.9375rem]" aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
         Menu
       </button>
       <dialog
         ref={ref}
         aria-label="Site menu"
-        className="navy-glow m-0 h-dvh max-h-none w-full max-w-none p-0 text-text backdrop:bg-deep/70 anim-fade-up"
+        className="paper m-0 h-dvh max-h-none w-full max-w-none p-0 text-ink backdrop:bg-ink/40 anim-fade-up"
         onClick={(e) => {
           if (e.target === ref.current) ref.current?.close();
         }}
       >
-        <div className="mx-auto flex h-full max-w-[1440px] flex-col px-5 py-4 sm:px-8">
+        <div className="mx-auto flex h-full max-w-[720px] flex-col px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:px-8">
           <div className="flex items-center justify-between">
             <span className="eyebrow">Etihasam</span>
-            <button type="button" className="btn btn-ghost !min-h-[40px] text-sm" onClick={() => ref.current?.close()} autoFocus>
+            <button type="button" className="btn btn-ghost !min-h-[44px] text-[0.9375rem]" onClick={() => ref.current?.close()} autoFocus>
               Close
             </button>
           </div>
-          <nav aria-label="Main" className="mt-8 flex-1 overflow-y-auto">
-            <ul className="space-y-1">
+          <nav aria-label="Main" className="mt-auto overflow-y-auto pt-6">
+            <ul>
               {nav.map((n, i) => (
-                <li key={n.href}>
+                <li key={n.href} className="border-b border-antique/25 last:border-b-0">
                   <Link
                     href={n.href}
                     aria-current={pathname === n.href ? "page" : undefined}
-                    className="group flex items-baseline gap-4 py-2 font-display text-4xl leading-tight transition-colors duration-300 hover:text-champagne aria-[current=page]:text-champagne aria-[current=page]:italic sm:text-5xl"
+                    className="group flex min-h-[52px] items-baseline gap-4 py-1.5 font-display text-[2rem] leading-tight transition-colors duration-300 hover:text-burgundy aria-[current=page]:italic aria-[current=page]:text-copper sm:text-4xl"
                   >
-                    <span className="font-sans text-xs tabular-nums text-muted transition-colors group-hover:text-champagne">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="w-6 font-sans text-xs tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
                     {n.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="flex flex-wrap gap-3 border-t border-white/10 pt-4">
+          <FloralRule centered className="my-5" />
+          <div className="grid grid-cols-2 gap-3">
             <Link href="/book/the-legacy-of-maharana" className="btn btn-gold">
-              Check Availability
+              Check availability
             </Link>
             <Link href="/booking/find" className="btn btn-ghost">
               Manage a booking
             </Link>
-            <a href="tel:+919928338553" className="btn-link ml-auto text-sm">
-              +91-9928338553
-            </a>
           </div>
         </div>
       </dialog>

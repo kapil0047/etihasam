@@ -43,7 +43,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
           <ul className="flex gap-1 whitespace-nowrap pb-2 text-sm">
             {links.map(([href, label]) => (
               <li key={href}>
-                <Link href={href} className="inline-block rounded-full px-3 py-1.5 text-ivory/80 hover:bg-white/10 hover:text-gold-light">
+                <Link href={href} className="inline-block rounded-full px-3 py-1.5 text-ivory/80 hover:bg-white/10 hover:text-[#e9cf9c]">
                   {label}
                 </Link>
               </li>

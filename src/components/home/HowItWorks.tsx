@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { howItWorks } from "@/content/site";
+import { lazyPosters } from "@/lib/lazy-posters";
 
 /**
  * Three chapters told with real Etihasam footage. On large screens the film
@@ -15,6 +16,7 @@ export function HowItWorks() {
   const chapterRefs = useRef<(HTMLLIElement | null)[]>([]);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
   const mobileVids = useRef<(HTMLVideoElement | null)[]>([]);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,9 +41,11 @@ export function HowItWorks() {
       { threshold: 0.4 },
     );
     mobileVids.current.forEach((v) => v && io2.observe(v));
+    const stopPosters = root.current ? lazyPosters(root.current) : () => {};
     return () => {
       io.disconnect();
       io2.disconnect();
+      stopPosters();
     };
   }, []);
 
@@ -54,11 +58,11 @@ export function HowItWorks() {
   }, [active, reduce]);
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+    <div ref={root} className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
       {/* Pinned film (desktop) */}
       <div className="hidden lg:block">
         <div className="sticky top-28">
-          <div className="frame-gold relative aspect-[4/3] overflow-hidden rounded-[6px] bg-navy-2">
+          <div className="night frame-gold relative aspect-[4/3] overflow-hidden rounded-[6px] bg-navy-2">
             {howItWorks.chapters.map((c, i) => (
               <video
                 key={c.n}
@@ -70,8 +74,8 @@ export function HowItWorks() {
                 muted
                 loop
                 playsInline
-                preload={i === 0 ? "metadata" : "none"}
-                poster={c.poster}
+                preload="none"
+                data-poster={c.poster}
                 aria-hidden={active !== i}
                 tabIndex={-1}
               >
@@ -86,7 +90,7 @@ export function HowItWorks() {
           </div>
           <div className="mt-5 flex gap-2" aria-hidden>
             {howItWorks.chapters.map((c, i) => (
-              <span key={c.n} className="h-px flex-1 bg-white/15">
+              <span key={c.n} className="h-px flex-1 bg-antique/25">
                 <span className="block h-px bg-champagne transition-[width] duration-700" style={{ width: active >= i ? "100%" : "0%" }} />
               </span>
             ))}
@@ -114,7 +118,7 @@ export function HowItWorks() {
                 loop
                 playsInline
                 preload="none"
-                poster={c.poster}
+                data-poster={c.poster}
                 aria-label={c.caption}
               >
                 <source src={c.video} type="video/mp4" />

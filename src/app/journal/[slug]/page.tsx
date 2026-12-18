@@ -22,7 +22,7 @@ export default async function JournalPost({ params }: Props) {
   return (
     <PageShell>
       <PageHero eyebrow={p.date} title={p.title} image={p.image} />
-      <article className="prose-eti mx-auto max-w-2xl px-5 py-16 text-lg text-ivory/85">
+      <article className="prose-eti mx-auto max-w-2xl px-5 py-16 text-lg leading-relaxed text-ink/85">
         {p.body.map((x) => (
           <p key={x}>{x}</p>
         ))}

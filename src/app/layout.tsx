@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/content/site";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -11,8 +11,10 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
   display: "swap",
 });
-const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"], display: "swap" });
-const cinzel = Cinzel({ variable: "--font-cinzel-face", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
+const instrumentSerif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["italic"], display: "swap" });
+// Small engraved labels only: not preloaded, so it never delays the hero painting.
+const cinzel = Cinzel({ variable: "--font-cinzel-face", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", preload: false });
 
 const siteUrl =
   process.env.SITE_URL ||
@@ -35,24 +37,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07121C",
-  colorScheme: "dark",
+  themeColor: "#FAF4EC",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${dmSans.variable} ${cinzel.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${cormorant.variable} ${instrument.variable} ${instrumentSerif.variable} ${cinzel.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Before first paint: enable reveal animations only when JavaScript runs, and choose
-            the static film on reduced motion, Save-Data, ?lite=1 or very low-memory devices. */}
+        {/* Before first paint: enable reveal animations only when JavaScript runs, and mark
+            reduced motion, Save-Data, ?lite=1, very low-memory devices or screens under 600px tall with `film-static`
+            (the Wheel of History and the hero then stay still). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(d,n){d.classList.add('js');try{var c=n.connection||{},m=n.deviceMemory;if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/(^|[?&])lite=1/.test(location.search)||(m&&m<2)||/(^|-)2g$/.test(c.effectiveType||''))d.classList.add('film-static')}catch(e){}})(document.documentElement,navigator)",
+              "(function(d,n){d.classList.add('js');try{var c=n.connection||{},m=n.deviceMemory;if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/(^|[?&])lite=1/.test(location.search)||(m&&m<2)||/(^|-)2g$/.test(c.effectiveType||'')||innerHeight<600)d.classList.add('film-static')}catch(e){}})(document.documentElement,navigator)",
           }}
         />
       </head>
-      <body className="min-h-dvh bg-navy text-text">
+      <body className="min-h-dvh bg-ivory text-ink">
         <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[100] btn btn-gold">
           Skip to content
         </a>

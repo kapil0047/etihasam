@@ -2,71 +2,77 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { LogoPlaque } from "./Logo";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { LogoHeader } from "./Logo";
 import { MenuButton } from "./MenuButton";
+import { ArrowUpRight, GoldenSpearDivider } from "./Ornaments";
 import { primaryNav } from "@/content/site";
 
-/** Minimal premium navigation. On the home page it floats over the story and
-    turns into a navy glass bar once the visitor scrolls; it slides away while
-    scrolling down and returns on the way up. */
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+/** HeritageHeader — the manuscript header from the approved reference: original
+    logo at left, four chapters in the centre, the burgundy availability action
+    at right and the golden bhala beneath (drawn in on first load). Once the
+    visitor scrolls it stays put as a compact bar. On small screens the centre
+    links move into the menu. */
+// The header mounts with every page. The first page of a visit appears at
+// once (a fade from transparent would hold back its first paint); later pages,
+// reached by navigating inside the site, fade in (see .page-in).
+let firstPageShown = false;
+
+export function SiteHeader() {
   const pathname = usePathname();
-  const [solid, setSolid] = useState(!overlay);
-  const [hidden, setHidden] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useLayoutEffect(() => {
+    if (firstPageShown) document.documentElement.dataset.navigated = "1";
+    firstPageShown = true;
+  }, [pathname]);
 
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (overlay) setSolid(y > 40);
-      if (y > 320 && y > last + 4) setHidden(true);
-      else if (y < last - 4 || y <= 320) setHidden(false);
-      last = y;
-    };
+    const onScroll = () => setCompact(window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [overlay]);
+  }, []);
 
   return (
-    <>
     <header
-      data-hidden={hidden || undefined}
-      className={`site-header fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-soft)] data-[hidden]:-translate-y-full motion-reduce:data-[hidden]:translate-y-0 ${
-        solid ? "border-b border-white/[0.06] bg-navy/80 backdrop-blur-xl" : "border-b border-transparent bg-gradient-to-b from-deep/70 to-transparent"
-      }`}
+      data-compact={compact || undefined}
+      className="site-header sticky top-0 z-50 bg-ivory/[0.94] backdrop-blur-md transition-shadow duration-500 data-[compact]:shadow-[0_10px_30px_-24px_rgb(48_23_15/0.5)]"
     >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-10">
-        <LogoPlaque size="sm" />
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[0.9375rem]">
-            {primaryNav.map((n) => {
-              const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href.split("#")[0]) && !n.href.startsWith("/#");
-              return (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    aria-current={active ? "page" : undefined}
-                    className="relative py-2 text-text/85 transition-colors hover:text-champagne aria-[current=page]:text-champagne after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
-                  >
-                    {n.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/book/the-legacy-of-maharana" className="btn btn-gold !min-h-[40px] !px-4 text-sm" aria-label="Check Availability">
-            <span className="hidden sm:inline">Check Availability</span>
-            <span className="sm:hidden" aria-hidden>Book</span>
-          </Link>
-          <MenuButton />
+      <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-10">
+        <div className="header-row grid h-[70px] grid-cols-[auto_1fr_auto] items-center gap-3 transition-[height] duration-500 ease-[var(--ease-out-soft)] sm:h-[78px] lg:h-[88px]">
+          <LogoHeader />
+          <nav aria-label="Primary" className="hidden justify-self-center lg:block">
+            <ul className="flex items-center gap-12 text-[1.0625rem] xl:gap-16">
+              {primaryNav.map((n) => {
+                const active = pathname === n.href || pathname.startsWith(`${n.href}/`);
+                return (
+                  <li key={n.href}>
+                    <Link
+                      href={n.href}
+                      aria-current={active ? "page" : undefined}
+                      className="relative inline-flex min-h-[44px] items-center text-ink transition-colors hover:text-burgundy aria-[current=page]:text-burgundy after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-antique after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                    >
+                      {n.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div className="col-start-3 flex items-center gap-2">
+            <Link href="/book/the-legacy-of-maharana" className="btn btn-gold !min-h-[44px] !gap-2 !px-4 text-[0.9375rem] sm:!px-6 sm:text-[1.0625rem]">
+              <span className="sm:hidden">Availability</span>
+              <span className="hidden sm:inline">Check availability</span>
+              <ArrowUpRight />
+            </Link>
+            <div className="lg:hidden">
+              <MenuButton />
+            </div>
+          </div>
         </div>
+        <GoldenSpearDivider reveal className="-mt-1 pb-1" />
       </div>
     </header>
-    {!overlay && <div aria-hidden className="h-[82px]" />}
-    </>
   );
 }

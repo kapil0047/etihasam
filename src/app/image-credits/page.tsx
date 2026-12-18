@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <PageShell>
       <PageHero eyebrow="The Etihasam Collection" title="Image credits" />
-      <div className="mx-auto max-w-4xl px-5 pb-24 text-ivory/85">
+      <div className="mx-auto max-w-4xl px-5 pb-24 text-ink/85">
         <p className="max-w-2xl leading-relaxed text-text/80">
           The Wheel of History on our home page brings together photographs and paintings from Wikimedia Commons and The
           Metropolitan Museum of Art, alongside Etihasam&apos;s own footage. We have resized each image, cropped it for its
@@ -23,7 +23,7 @@ export default function Page() {
         </p>
         {ORDER.map((ring) => (
           <section key={ring} className="mt-14" aria-labelledby={`cr-${ring}`}>
-            <h2 id={`cr-${ring}`} className="font-display text-3xl text-ivory">
+            <h2 id={`cr-${ring}`} className="font-display text-3xl text-ink">
               {wheel.rings[ring].name}
             </h2>
             <ul className="mt-6 divide-y divide-champagne/10 border-y border-champagne/10">
@@ -41,7 +41,7 @@ export default function Page() {
                       className="h-[72px] w-24 shrink-0 rounded-sm border border-antique/40 object-cover"
                     />
                     <div className="min-w-0 text-sm leading-relaxed">
-                      <p className="font-display text-xl text-ivory">{i.title}</p>
+                      <p className="font-display text-xl text-ink">{i.title}</p>
                       <p className="text-muted">
                         {i.credit.author} ·{" "}
                         {i.credit.licenseUrl ? (
@@ -70,7 +70,7 @@ export default function Page() {
           </section>
         ))}
         <section className="mt-14" aria-labelledby="cr-centre">
-          <h2 id="cr-centre" className="font-display text-3xl text-ivory">
+          <h2 id="cr-centre" className="font-display text-3xl text-ink">
             The centre
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">

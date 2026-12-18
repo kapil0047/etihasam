@@ -13,7 +13,8 @@ export function Section({
   labelledBy?: string;
   wide?: boolean;
 }) {
-  const bg = tone === "ivory" ? "bg-ivory text-dark on-ivory" : tone === "char" ? "bg-navy-2" : tone === "deep" ? "bg-deep" : "bg-navy";
+  // Manuscript tones: ivory page, parchment page (char/deep) — all light.
+  const bg = tone === "char" || tone === "deep" ? "paper border-y border-antique/30" : "";
   return (
     <section id={id} aria-labelledby={labelledBy} className={`${bg} ${className}`}>
       <div className={`mx-auto ${wide ? "max-w-[1600px]" : "max-w-[1360px]"} px-5 py-20 sm:px-8 md:py-32 lg:px-12`}>{children}</div>

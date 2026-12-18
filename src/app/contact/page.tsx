@@ -3,6 +3,7 @@ import { brand } from "@/content/site";
 import { config } from "@/lib/config";
 import { PageShell } from "@/components/PageShell";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { FloralRule } from "@/components/Ornaments";
 
 export const metadata: Metadata = { title: "Contact", description: `Contact ${brand.name}, a brand of ${brand.company}.` };
 export const dynamic = "force-dynamic";
@@ -11,11 +12,14 @@ export default function ContactPage() {
   const c = config.contact;
   return (
     <PageShell>
-      <div className="bg-ivory text-ink on-ivory">
-        <div className="mx-auto grid max-w-[1100px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1fr_1.2fr] md:py-20">
+      <div>
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-20">
           <div>
             <p className="eyebrow">Contact</p>
-            <h1 className="mt-3 text-5xl">Get in touch.</h1>
+            <h1 className="mt-4 text-5xl sm:text-6xl">
+              Get in <em className="accent">touch.</em>
+            </h1>
+            <FloralRule className="mt-6" />
             <p className="mt-4 text-ink/80">
               {brand.name} is a brand of {brand.company}.
             </p>
@@ -33,7 +37,11 @@ export default function ContactPage() {
               {c.phone && (
                 <div>
                   <dt className="font-semibold">Phone</dt>
-                  <dd>{c.phone}</dd>
+                  <dd>
+                    <a className="underline" href={`tel:${c.phone.replace(/[^+\d]/g, "")}`}>
+                      {c.phone}
+                    </a>
+                  </dd>
                 </div>
               )}
               {c.address && (

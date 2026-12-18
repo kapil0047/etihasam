@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { wheel, wheelImage, wheelItems, type RingKey, type WheelItem } from "@/content/wheel";
-import { WheelBackdrop } from "./WheelBackdrop";
 import { WheelLightbox } from "./WheelLightbox";
 
 /**
@@ -261,7 +260,9 @@ export function WheelOfHistory() {
     };
     const near = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !reduce) loadVideo();
+        if (!e.isIntersecting) return;
+        if (vid && !vid.getAttribute("poster")) vid.poster = vid.dataset.poster!;
+        if (!reduce) loadVideo();
       },
       { rootMargin: "800px 0px" },
     );
@@ -387,8 +388,7 @@ export function WheelOfHistory() {
   };
 
   return (
-    <section ref={section} id="gallery" className="woh relative overflow-hidden bg-navy" aria-labelledby="woh-title">
-      <WheelBackdrop />
+    <section ref={section} id="gallery" className="woh woh-ivory relative overflow-hidden" aria-labelledby="woh-title">
       <canvas ref={dust} className="woh-dust" aria-hidden="true" />
 
       <div className="woh-stage relative">
@@ -426,7 +426,7 @@ export function WheelOfHistory() {
             <video
               ref={video}
               className="woh-centre-video"
-              poster="/images/wheel-of-history/centre/maharana-chetak-poster.jpg"
+              data-poster="/images/wheel-of-history/centre/maharana-chetak-poster.jpg"
               muted
               loop
               playsInline
@@ -494,12 +494,12 @@ export function WheelOfHistory() {
       </div>
 
       <div className="woh-copy relative mx-auto max-w-3xl px-5 text-center">
-        <p className="font-cinzel text-[0.78rem] tracking-[0.34em] text-champagne">THE ETIHASAM COLLECTION</p>
-        <h2 id="woh-title" className="mt-5 font-display text-[clamp(3rem,7.2vw,6.25rem)] leading-[0.98] text-ivory">
+        <p className="font-cinzel text-[0.78rem] tracking-[0.34em] text-antique">THE ETIHASAM COLLECTION</p>
+        <h2 id="woh-title" className="mt-5 font-display text-[clamp(3rem,7.2vw,6.25rem)] leading-[0.98] text-ink">
           The <em className="accent">Legacy</em> of Mewar
         </h2>
         <div className="woh-rule mx-auto mt-7" aria-hidden="true" />
-        <p className="mt-6 text-lg text-text/80 sm:text-xl">{wheel.body}</p>
+        <p className="mt-6 text-lg text-ink/80 sm:text-xl">{wheel.body}</p>
         <button type="button" className="btn btn-gold woh-cta mt-9" onClick={(e) => explore(e.currentTarget)}>
           {wheel.cta} <span aria-hidden="true">→</span>
         </button>
@@ -512,7 +512,7 @@ export function WheelOfHistory() {
             const firstOfRing = i === 0 || wheelItems[i - 1].ring !== item.ring;
             return (
               <li key={item.slug} className={`shrink-0 snap-start ${firstOfRing && i ? "ml-5" : ""}`} data-ring={item.ring}>
-                <p className={`h-5 font-cinzel text-[0.6rem] tracking-[0.22em] text-champagne/80 ${firstOfRing ? "" : "invisible"}`}>
+                <p className={`h-5 font-cinzel text-[0.6rem] tracking-[0.22em] text-antique ${firstOfRing ? "" : "invisible"}`}>
                   {wheel.rings[item.ring].name.toUpperCase()}
                 </p>
                 <button type="button" className="woh-strip-card mt-2 block text-left" onClick={(e) => show(i, e.currentTarget)}>
@@ -520,8 +520,8 @@ export function WheelOfHistory() {
                     <source type="image/avif" srcSet={`${wheelImage.thumb(item.slug)}.avif`} />
                     <img src={`${wheelImage.thumb(item.slug)}.webp`} alt="" loading="lazy" decoding="async" />
                   </picture>
-                  <span className="mt-2.5 block max-w-[12rem] font-display text-lg leading-tight text-ivory">{item.title}</span>
-                  <span className="mt-1 block max-w-[12rem] text-xs text-muted">{item.place}</span>
+                  <span className="mt-2.5 block max-w-[12rem] font-display text-lg leading-tight text-ink">{item.title}</span>
+                  <span className="mt-1 block max-w-[12rem] text-xs text-ink/65">{item.place}</span>
                 </button>
               </li>
             );

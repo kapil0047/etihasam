@@ -1,5 +1,17 @@
 # Asset manifest
 
+## The Living Manuscript (December 2026)
+
+| Where | Files | Source |
+| --- | --- | --- |
+| Home opening film | `public/animations/etihasam/desktop/` (360 frames, 1600×900 WebP), `mobile/` (360 frames, 1024×576, and `poster.webp`) | The client's home-page film (`this_is_my_home_page_…_1080p.mp4`, 1920×1080, 24 fps, 15 s), unchanged apart from size; original kept in `assets/homepage-video/` |
+| 360° Maharana Pratap on Chetak | `public/media/maharana-360/d/`, `m/` | The supplied turntable video (watermark cropped out) |
+
+**Still needed for this design**
+1. **A 360° render on a transparent or ivory background** (or a GLB model) — the turntable has a dark studio background, so it sits in a dark arched window.
+2. Founder portraits, behind-the-scenes craft photographs and Club Mahindra Udaipur photographs (placeholders are labelled on the page).
+
+
 ## Redesign (December 2026): what is real, what is still needed
 
 **Real client media now on the site** (downloaded from etihasam.com and optimised):
@@ -15,8 +27,7 @@
 | Gold monument line art | `public/media/monument-lineart.png` | etihasam.com slider artwork, recoloured to champagne on transparency |
 | Story pages set | `public/media/g/` (+ `md/`, `sm/`) | Built from the above; used by `/stories/[slug]` |
 | Wheel of History | `public/images/wheel-of-history/` (fullscreen, `md/`, `thumb/`, `centre/`) | 18 historical images from Wikimedia Commons and The Met (licences in `docs/wheel-of-history-credits.md`), 6 frames from the client's own videos and etihasam.com, and the client's 360° Maharana Pratap on Chetak turntable |
-| Home scroll film | `public/media/film/` (`d/`, `m/`, posters, `still-*`) | The client's Legacy of Mewar film (`Boy_experiencing_virtual_histori…_1080p.mp4`, 1920×1080, 24 fps, 15 s), built by `scripts/dev/build-film-frames.py` |
-| Flagship image | `public/media/g/maharana.jpg` (+ `md/`, `sm/`), `public/media/film/flagship-maharana.jpg` | Frame 300 of the same film |
+| Flagship image | `public/media/g/maharana.jpg` (+ `md/`, `sm/`) | Frame 300 of the client's Legacy of Mewar film |
 
 **Illustration (development art, replace when photography exists):** `public/media/art/kumbhalgarh/*.svg` and `kumbhalgarh.jpg`, drawn by `scripts/dev/paint-kumbhalgarh.py`. Labelled on the page as an illustration.
 

@@ -15,10 +15,11 @@ export const brand = {
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/experiences/the-legacy-of-maharana", label: "The Legacy of Maharana" },
   { href: "/experiences", label: "Experiences" },
-  { href: "/gallery", label: "Gallery & Videos" },
+  { href: "/experiences/the-legacy-of-maharana", label: "The Legacy of Maharana" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/our-story", label: "Our Story" },
+  { href: "/partnerships", label: "Partnerships" },
   { href: "/journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ];
@@ -30,46 +31,6 @@ export const primaryNav = [
   { href: "/our-story", label: "Our Story" },
   { href: "/contact", label: "Contact" },
 ];
-
-/**
- * The scroll-driven film that opens the home page: From the present into the
- * Legacy of Mewar. Chapter timings are tied to the footage in
- * src/components/home/ScrollFilm.tsx.
- */
-export const film = {
-  chapters: [
-    { n: "I", name: "The Present" },
-    { n: "II", name: "The Discovery" },
-    { n: "III", name: "Through the Headset" },
-    { n: "IV", name: "The Land of Mewar" },
-    { n: "V", name: "The Legend" },
-    { n: "VI", name: "The Grand Reveal" },
-  ],
-  present: {
-    brand: "Etihasam",
-    headline: ["Step Into", "History."],
-    body: "A cinematic mixed-reality journey through India's extraordinary heritage.",
-    primary: { label: "Explore the Experience", href: "/experiences/the-legacy-of-maharana" },
-    secondary: { label: "Check Availability", href: "/book/the-legacy-of-maharana" },
-  },
-  discovery: ["What if history", "could surround you?"],
-  mewar: { lines: ["Mewar."], sub: "A Land of Unyielding Courage." },
-  legend: ["Some legends", "never fade."],
-  reveal: {
-    eyebrow: "Now showing · Club Mahindra Udaipur",
-    title: ["The Legacy of", "Maharana Pratap"],
-    body: ["Some stories deserve more than to be told.", "They deserve to be lived."],
-    primary: { label: "Book Your Experience", href: "/book/the-legacy-of-maharana" },
-    secondary: { label: "Discover the Story", href: "/experiences/the-legacy-of-maharana" },
-  },
-  stillAlt: {
-    present: "A boy wearing a mixed-reality headset in a dark room, golden light gathering at the lenses.",
-    discovery: "A Rajasthani fort with Bhagwa flags forms around the boy as he looks through the headset.",
-    mewar: "The hills of Mewar at sunset, with a camp, horses and Bhagwa flags.",
-    legend: "The silhouette of Maharana Pratap and his horse emerging from the dust.",
-    reveal: "Maharana Pratap in armour and saffron turban beside his horse, under a Bhagwa flag.",
-  },
-};
 
 /** How a visit works: three chapters, told with real client footage. */
 export const howItWorks = {
@@ -258,6 +219,20 @@ export const flagship = {
     "From the birthplace of a legend to a new generation of storytellers — The Legacy of Maharana Pratap represents Etihasam's belief that history deserves to be experienced, not merely remembered.",
 };
 
+/** Partner sectors, in the order of the approved site structure. */
+export const partnerships = {
+  headline: "Partner with Etihasam.",
+  intro:
+    "We work with institutions and hospitality partners to bring cinematic heritage experiences to the places where stories matter most.",
+  sectors: [
+    { name: "Heritage Institutions", status: "coming-soon", body: "Partnerships with heritage sites and their custodians." },
+    { name: "Hospitality", status: "active", body: "The Legacy of Maharana launched at Club Mahindra Udaipur, exclusively for its members." },
+    { name: "Museums", status: "coming-soon", body: "Walk-through narratives for museum audiences." },
+    { name: "Education", status: "coming-soon", body: "Audio-visual-kinesthetic learning for schools and learners." },
+    { name: "Cultural Tourism", status: "active", body: "Experiences that give visitors a deeper encounter with the places they travel to." },
+  ] as { name: string; status: "active" | "coming-soon"; body: string }[],
+};
+
 export const ourStory = {
   headline: "The art of bringing heritage to life.",
   intro:
@@ -281,10 +256,20 @@ export const ourStory = {
   founders: { draft: false },
 };
 
+/** Journal sections, from the approved site structure. */
+export const journalSections = [
+  { key: "stories", title: "Stories", body: "Chapters of history and the making of our experiences." },
+  { key: "insights", title: "Insights", body: "Notes on immersive storytelling, heritage and experiential learning." },
+  { key: "announcements", title: "Announcements", body: "New experiences, venues and showcases." },
+  { key: "press", title: "Press and Media", body: "Coverage, media enquiries and press material." },
+] as const;
+export type JournalSection = (typeof journalSections)[number]["key"];
+
 /** Journal entries. None are approved for publication yet. */
-export const journal: { slug: string; title: string; date: string; excerpt: string; body: string[]; image: string; draft: boolean }[] = [
+export const journal: { slug: string; section: JournalSection; title: string; date: string; excerpt: string; body: string[]; image: string; draft: boolean }[] = [
   {
     slug: "a-story-returning-to-its-roots",
+    section: "stories",
     title: "A story returning to its roots",
     date: "",
     excerpt: "Draft: notes on presenting The Legacy of Maharana at Kumbhalgarh Fort.",

@@ -24,7 +24,7 @@ export function VideoFeature({
   const aspect = orientation === "portrait" ? "aspect-[9/16]" : "aspect-video";
   return (
     <figure className="group">
-      <div className={`frame-gold relative overflow-hidden rounded-[6px] bg-navy-2 ${aspect}`}>
+      <div className={`night frame-gold relative overflow-hidden rounded-[6px] bg-navy-2 ${aspect}`}>
         {playing ? (
           <video ref={ref} className="h-full w-full bg-deep object-contain" src={src} poster={poster} controls autoPlay playsInline aria-label={title} />
         ) : (
