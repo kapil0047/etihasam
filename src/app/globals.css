@@ -1110,13 +1110,24 @@ html[data-navigated] .page-in {
   display: grid;
   place-items: center;
 }
-.esx-box {
+/* The picture and, around or over it, the chapter words; moves as one. */
+.esx-frame {
   position: relative;
   width: min(100cqw, 120cqh);
   aspect-ratio: 6 / 5;
-  overflow: hidden;
-  background: var(--paper);
+  container-type: inline-size;
   will-change: transform;
+}
+.esx-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ddd6c4; /* the painted page's own colour */
+}
+/* Where the opening frame sits: the whole box on phones (their poster is already cropped). */
+.esx-plate {
+  position: absolute;
+  inset: 0;
 }
 .esx-poster,
 .esx-canvas {
@@ -1133,6 +1144,136 @@ html[data-navigated] .page-in {
 }
 .esx-canvas[data-on="1"] {
   opacity: 1;
+}
+/* The darker scenes: a soft vignette and a fine grain, only from the battlefield on. */
+.esx-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 70% at 52% 45%, transparent 58%, rgb(12 7 4 / 0.42) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Behind the chapter words (wide screens): a shade low on the left, where the words sit. */
+.esx-scrim {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 80% at 0% 100%, rgb(16 9 5 / 0.74), rgb(16 9 5 / 0.38) 48%, transparent 78%);
+}
+
+/* Chapter words. Phones: in the ivory space beside the picture, in ink. */
+.esx-cap {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  padding-inline: clamp(1.1rem, 5vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  color: var(--umber);
+  will-change: opacity, transform;
+}
+.esx-cap-low,
+.esx-cap-body {
+  top: calc(100% + clamp(0.9rem, 3vw, 1.5rem));
+}
+.esx-cap-title {
+  bottom: calc(100% + clamp(0.9rem, 3vw, 1.5rem));
+}
+.esx-cap-label {
+  font-family: var(--font-cinzel);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+.esx-cap-line {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 8vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.esx-cap-line em,
+.esx-cap-text em {
+  display: block;
+  font-family: var(--font-italic, var(--font-display));
+  font-style: italic;
+  color: var(--copper);
+}
+.esx-cap-reveal {
+  font-family: var(--font-cinzel);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 6.2vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.esx-cap-reveal span {
+  display: block;
+  color: var(--burgundy);
+}
+.esx-cap-text {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.esx-cap-text em {
+  display: inline;
+}
+.esx-cap-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+.esx-cap-btn {
+  min-height: 46px;
+}
+.esx-cap-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-weight: 500;
+  transition: background-color 0.3s var(--ease-out-soft), color 0.3s var(--ease-out-soft);
+}
+.esx-cap-ghost:hover {
+  background: var(--umber);
+  color: #faf4ec;
+}
+
+/* The film's progress: a fine gold line along the foot of the screen. */
+.esx-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(175 121 47 / 0.35), var(--antique-gold) 60%, #d5ae69);
+  pointer-events: none;
+}
+
+/* The header steps aside from the headset to the reveal; the booking bar waits for the film to end. */
+html[data-film] .site-header {
+  transition: opacity 0.5s var(--ease-out-soft), visibility 0s, box-shadow 0.5s;
+}
+html[data-film="hidden"] .site-header {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out-soft), visibility 0s linear 0.5s;
+}
+html[data-film] .sticky-book {
+  transform: translateY(110%) !important;
 }
 .esx-copy {
   flex: none;
@@ -1165,6 +1306,11 @@ html[data-navigated] .page-in {
 }
 /* Phones: clear of the picture and of the booking bar at the bottom. */
 @media not ((min-width: 900px) and (min-aspect-ratio: 5/4)) {
+  .esx-scrim {
+    display: none;
+  }
+}
+@media not ((min-width: 900px) and (min-aspect-ratio: 5/4)) {
   .esx-skip {
     top: calc(var(--hdr) + 0.6rem);
     bottom: auto;
@@ -1192,14 +1338,84 @@ html[data-navigated] .page-in {
   .esx-copy .ms-actions {
     display: none;
   }
-  .esx-box {
-    width: min(100cqw, 177.78cqh);
-    aspect-ratio: 16 / 9;
+  /* The film fills the stage. */
+  .esx-frame {
+    width: 100cqw;
+    height: 100cqh;
+    aspect-ratio: auto;
+    container-type: size;
+  }
+  /* The opening frame: as large as the screen allows while its painted words
+     and buttons stay whole (rows 138–836, from column 40), right-aligned.
+     The same sum as openingRect() in EtihasamScrollExperience.tsx. */
+  .esx-plate {
+    --w: min(max(100cqw, 177.778cqh), calc(100cqh * 1920 / 698), calc(100cqw * 1920 / 1880));
+    --h: calc(var(--w) * 9 / 16);
+    inset: auto;
+    right: 0;
+    width: var(--w);
+    height: var(--h);
+    top: min(max(calc(100cqh - var(--h)), calc(50cqh - var(--w) * 487 / 1920)), max(0px, calc((100cqh - var(--h)) / 2)));
+  }
+  /* Over the picture, low on the left: clear of faces, the headset and the flag. Sizes follow the frame (cqi). */
+  .esx-cap {
+    left: 5.2%;
+    right: auto;
+    max-width: 40%;
+    padding: 0;
+    color: #faf4ec;
+    text-shadow: 0 2px 22px rgb(10 6 3 / 0.5);
+  }
+  .esx-cap-low {
+    top: auto;
+    bottom: 9%;
+  }
+  .esx-cap-narrow {
+    max-width: 30%;
+  }
+  .esx-cap-title {
+    bottom: 45%;
+    max-width: 29%;
+  }
+  .esx-cap-body {
+    top: 58%;
+    max-width: 29%;
+  }
+  .esx-cap-label {
+    font-size: max(0.72rem, min(0.82cqi, 1.45cqh));
+    color: #d5ae69;
+  }
+  .esx-cap-line {
+    margin-top: min(0.8cqi, 1.4cqh);
+    font-size: min(4cqi, 7.1cqh);
+  }
+  .esx-cap-line em,
+  .esx-cap-text em {
+    color: #d5ae69;
+  }
+  .esx-cap-reveal {
+    font-size: min(2.45cqi, 4.35cqh);
+    letter-spacing: 0.07em;
+  }
+  .esx-cap-reveal span {
+    color: #d5ae69;
+  }
+  .esx-cap-text {
+    font-size: max(1rem, min(1.2cqi, 2.15cqh));
+  }
+  .esx-cap-actions {
+    margin-top: min(1.6cqi, 2.8cqh);
+  }
+  .esx-cap-ghost {
+    border-color: rgb(250 244 236 / 0.7);
+  }
+  .esx-cap-ghost:hover {
+    background: #faf4ec;
+    color: var(--umber);
+    text-shadow: none;
   }
   .esx-hot {
     display: block;
-    position: absolute;
-    inset: 0;
     z-index: 2;
   }
   /* Exact boxes of the painted pills in the 1920×1080 frame, with a little room. */
@@ -1239,7 +1455,11 @@ html[data-navigated] .page-in {
 /* Still version (reduced motion, Save-Data, slow or small devices, no script): the first frame, no pinning. */
 html.film-static .esx-skip,
 html:not(.js) .esx-skip,
-html.film-static .esx-canvas {
+html.film-static .esx-canvas,
+html.film-static .esx-progress,
+html:not(.js) .esx-progress,
+html.film-static .esx-cap,
+html:not(.js) .esx-cap {
   display: none;
 }
 

@@ -8,7 +8,7 @@ import { mkdirSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3000";
 const out = process.argv[2] || "docs/screenshots/scroll-film";
 const sizes = (process.argv[3] || "390x844,430x932,768x1024,1440x900,1920x1080").split(",").map((s) => s.split("x").map(Number));
-const POINTS = [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 1];
+const POINTS = (process.env.POINTS || "0,0.1,0.2,0.35,0.5,0.65,0.8,1").split(",").map(Number);
 mkdirSync(out, { recursive: true });
 
 const b = await chromium.launch({ channel: process.env.CHANNEL ?? "msedge" });

@@ -151,6 +151,28 @@ const ready = async (p) => {
   await p.goBack();
   await p.waitForSelector(".esx[data-ready]");
   await p.waitForTimeout(600);
+  // The reveal's buttons: hidden and inert mid-film, working at the end; the header returns for the reveal.
+  const run = 4.5 * 900;
+  await p.evaluate((y) => window.scrollTo(0, y), Math.round(0.5 * run));
+  await p.waitForTimeout(900);
+  const mid = await p.evaluate(() => ({
+    inert: document.querySelector("[data-cap='4']").inert,
+    header: getComputedStyle(document.querySelector(".site-header")).visibility,
+  }));
+  await p.evaluate((y) => window.scrollTo(0, y), run);
+  await p.waitForTimeout(1200);
+  const end = await p.evaluate(() => ({
+    inert: document.querySelector("[data-cap='4']").inert,
+    header: getComputedStyle(document.querySelector(".site-header")).visibility,
+  }));
+  console.log("reveal buttons: mid-film", JSON.stringify(mid), "at the end", JSON.stringify(end));
+  if (!mid.inert || mid.header !== "hidden" || end.inert || end.header !== "visible") fail("reveal buttons / header");
+  await Promise.all([p.waitForURL("**/book/the-legacy-of-maharana"), p.locator(".esx-cap-actions a.btn").click()]);
+  console.log("book your experience →", new URL(p.url()).pathname);
+  await p.goBack();
+  await p.waitForSelector(".esx[data-ready]");
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(600);
   // Header "Check availability" still opens booking.
   const href = await p.locator(".site-header a[href^='/book/']").first().getAttribute("href");
   console.log("check availability →", href);
